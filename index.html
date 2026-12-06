@@ -398,8 +398,6 @@ img{max-width:100%}
         <span style="color:var(--ink-soft);font-size:.9rem">boxes</span>
       </div>
       <div class="grid2" style="margin-top:6px">
-        <div class="field"><label for="r-city">Deliver to</label>
-          <select id="r-city"><option>Islamabad</option><option>Rawalpindi</option><option>Lahore</option><option>Faisalabad</option><option>Karachi</option><option>Sargodha</option></select></div>
         <div class="field"><label for="r-name">Your name</label><input id="r-name" placeholder="e.g. Ayesha Khan" autocomplete="name"></div>
       </div>
       <div class="field" style="margin-top:12px"><label for="r-addr">Delivery address</label><textarea id="r-addr" rows="2" maxlength="220" placeholder="House / street, area, landmark" autocomplete="street-address"></textarea></div>
@@ -678,16 +676,16 @@ group("#m-sizes",function(b){mSize=b.dataset.size});
 /* retail */
 var PRICE={5:1750,10:2750}, GIFT=400, SHIP={Islamabad:350,Rawalpindi:350,Lahore:300,Faisalabad:300,Karachi:900,Sargodha:0}, FREE_OVER=10000;
 function retail(){
-  var q=S.r.v, gift=$("#r-gift").checked, city=$("#r-city").value, sub=PRICE[rKg]*q, g=gift?GIFT*q:0, base=SHIP[city]||0;
+  var q=S.r.v, gift=$("#r-gift").checked, sub=PRICE[rKg]*q, g=gift?GIFT*q:0;
   var total=sub+g;
   var kg=rKg*q;
   var lines=q+" × "+rKg+" kg box"+(gift?" (gift-wrapped)":"");
-  var msg="Salaam Fateh Farms, I'd like to order:\n"+lines+" ("+kg+" kg total)\n"+(gift&&$("#r-note").value.trim()?"Gift note: "+$("#r-note").value.trim()+"\n":"")+"Deliver to: "+city+"\n"+($("#r-addr").value.trim()?"Address: "+$("#r-addr").value.trim()+"\n":"")+($("#r-name").value.trim()?"Name: "+$("#r-name").value.trim()+"\n":"")+"Estimated total: "+fmt(total);
+  var msg="Salaam Fateh Farms, I'd like to order:\n"+lines+" ("+kg+" kg total)\n"+(gift&&$("#r-note").value.trim()?"Gift note: "+$("#r-note").value.trim()+"\n":"")+($("#r-addr").value.trim()?"Address: "+$("#r-addr").value.trim()+"\n":"")+($("#r-name").value.trim()?"Name: "+$("#r-name").value.trim()+"\n":"")+"Estimated total: "+fmt(total);
   $("#r-sum").innerHTML="<div><span>"+lines+"</span><span>"+fmt(sub)+"</span></div>"+(gift?"<div><span>Gift wrap and note</span><span>"+fmt(g)+"</span></div>":"")+"<div class='tot'><span>Total</span><span>"+fmt(total)+"</span></div>";
   return msg;
 }
 $("#r-gift").addEventListener("change",function(){$("#r-notewrap").hidden=!this.checked;render()});
-["#r-city","#r-name","#r-note","#r-addr"].forEach(function(s){$(s).addEventListener("input",render)});
+["#r-name","#r-note","#r-addr"].forEach(function(s){$(s).addEventListener("input",render)});
 $("#r-send").addEventListener("click",function(){openWA(retail())});
 $("#r-copy").addEventListener("click",function(){copy(retail(),"Order summary copied")});
 
