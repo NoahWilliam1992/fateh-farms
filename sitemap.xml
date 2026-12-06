@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://fateh.farm/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image><image:loc>https://fateh.farm/assets/orchard.jpg</image:loc><image:title>Kinnow orchard in Sargodha</image:title></image:image>
+    <image:image><image:loc>https://fateh.farm/assets/crate.jpg</image:loc><image:title>Crate of fresh Kinnow</image:title></image:image>
+    <image:image><image:loc>https://fateh.farm/assets/kinnow-close.jpg</image:loc><image:title>Halved Kinnow close-up</image:title></image:image>
+  </url>
+</urlset>
