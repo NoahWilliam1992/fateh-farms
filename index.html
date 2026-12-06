@@ -179,6 +179,8 @@ tr:last-child td{border-bottom:0}
 .promise{background:var(--cream)}
 .promise-head{display:grid;gap:12px;max-width:700px;margin-bottom:40px}
 .deck{display:grid;gap:0;padding-bottom:6vh}
+.dnote{display:flex;gap:10px;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:1rem;margin:4px auto 0;padding:12px 20px;border:2px dashed var(--espresso);border-radius:999px;width:fit-content;max-width:100%}
+.dnote svg{width:20px;height:20px;color:var(--tangerine);flex:none}
 .pc{position:sticky;top:calc(12vh + var(--i)*22px);min-height:min(62vh,440px);border:2px solid var(--espresso);border-radius:36px;padding:clamp(22px,4vw,48px);display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;box-shadow:var(--shadow);transform:rotate(var(--rot));margin-bottom:6vh;will-change:transform;transform-origin:50% 100%}
 .pc h3{font-size:clamp(2.2rem,6vw,4.8rem);font-weight:900;max-width:11ch}
 .pc p{max-width:44ch;margin-top:16px;font-size:1.05rem}
@@ -551,11 +553,11 @@ img{max-width:100%}
       <svg class="ico" viewBox="0 0 100 100" aria-hidden="true"><use href="#kin"/></svg>
     </article>
     <article class="pc c2" style="--i:1">
-      <div><span class="eyebrow tag">Promise two</span><h3>Zero wax, hand-sorted</h3><p>Pickers cut each stem with clippers because pulling bruises. Every fruit is sorted by hand in the orchard and graded again in our packhouse. No wax shine.</p></div>
+      <div><span class="eyebrow tag">Promise two</span><h3>Hand-picked, one fruit at a time</h3><p>Every Kinnow is cut from the tree by hand, with clippers, because pulling bruises the fruit. Our pickers take only what is ready and check each one by eye again in the packhouse. No machines, no wax shine.</p></div>
       <svg class="ico" viewBox="0 0 100 60" aria-hidden="true"><use href="#lf"/></svg>
     </article>
     <article class="pc c3" style="--i:2">
-      <div><span class="eyebrow tag">Promise three</span><h3>48-hour orchard to door</h3><p>Picked, packed to order and dispatched from Sargodha within two days, so the box you open was on a tree earlier this week.</p></div>
+      <div><span class="eyebrow tag">Promise three</span><h3>From farm to door in 24 hours</h3><p>Picked and packed to order, then dispatched from Sargodha within 24 hours of picking. No weeks sitting in a warehouse.</p></div>
       <svg class="ico" viewBox="0 0 100 100" aria-hidden="true"><use href="#slc"/></svg>
     </article>
     <article class="pc c4" style="--i:3">
@@ -563,6 +565,7 @@ img{max-width:100%}
       <svg class="ico" viewBox="0 0 100 100" aria-hidden="true"><use href="#kin"/></svg>
     </article>
   </div>
+  <p class="dnote"><i data-lucide="truck"></i>Orders are delivered twice a week.</p>
 </section>
 
 <section class="faq" id="faq">
