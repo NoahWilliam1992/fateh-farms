@@ -1,0 +1,801 @@
+<title>Fateh Farms</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,600..900,0..100,0..1;1,9..144,600..900,0..100,0..1&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<style>
+/* Layout: cream orchard page, one dark footer; kinetic hero with arc headline over an SVG crate, buyer hub as a tabbed workbench, stacked tilted harvest cards. */
+:root{
+  --cream:#F6EAD4; --cream-deep:#EBD8B4; --espresso:#120D08; --tangerine:#F46A1F; --tangerine-hi:#FF8A47;
+  --leaf:#1F4E32; --leaf-deep:#143522; --ink-soft:rgba(18,13,8,.7); --line:rgba(18,13,8,.16);
+  --font-display:"Fraunces",Georgia,serif; --font-body:"Plus Jakarta Sans",system-ui,sans-serif;
+  --fs-hero:clamp(3.6rem,14vw,11rem); --fs-h2:clamp(2.2rem,6vw,4.6rem);
+  --r-card:28px; --ease-out:cubic-bezier(.22,1,.36,1); --shadow:0 24px 48px -16px rgba(18,13,8,.35);
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--espresso);font-family:var(--font-body);font-size:1.0625rem;line-height:1.55;overflow-x:hidden;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1200px;margin-inline:auto;width:100%}
+h1,h2,h3{font-family:var(--font-display);font-variation-settings:"SOFT" 100,"WONK" 1;line-height:.95;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:var(--fs-h2);font-weight:800}
+p{margin:0}
+.eyebrow{font-weight:800;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase}
+:focus-visible{outline:3px solid var(--tangerine);outline-offset:3px;border-radius:8px}
+button{font:inherit;cursor:pointer;color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* nav */
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:18px;position:relative;z-index:5}
+.logo{font-family:var(--font-display);font-weight:900;font-size:1.5rem;display:flex;align-items:center;gap:8px;font-variation-settings:"SOFT" 100,"WONK" 1}
+.logo svg{width:38px;height:38px;flex:none;margin-top:2px}
+.logo svg.lg6{width:clamp(128px,34vw,168px);height:auto;margin:0;overflow:visible}
+.lg-f{font-family:var(--font-display);font-variation-settings:"SOFT" 100,"WONK" 1}
+.lg-b{font-family:var(--font-body)}
+.foot-logo{display:block;width:min(260px,70%);height:auto;margin-bottom:28px;color:var(--cream);overflow:visible}
+.logo{text-decoration:none}
+.logo i{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--tangerine-hi),var(--tangerine) 60%);display:inline-block}
+.nav a.small{font-weight:700;font-size:.9rem;text-decoration:none}
+.navlinks{display:flex;gap:22px;align-items:center}
+@media(max-width:640px){.navlinks .hide-s{display:none}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;border:2px solid var(--espresso);border-radius:999px;padding:14px 22px;font-weight:800;font-size:.95rem;text-decoration:none;background:var(--cream);color:var(--espresso);position:relative;will-change:transform;transition:background .25s,color .25s}
+.btn span.in{display:inline-flex;align-items:center;gap:10px;pointer-events:none}
+.btn.primary{background:var(--tangerine);color:var(--espresso)}
+.btn.leaf{background:var(--leaf);color:var(--cream);border-color:var(--leaf)}
+.btn.dark{background:var(--espresso);color:var(--cream)}
+.btn:hover{background:var(--espresso);color:var(--cream)}
+.btn.primary:hover{background:var(--tangerine-hi);color:var(--espresso)}
+.btn svg{width:18px;height:18px}
+
+/* hero */
+.hero{position:relative;padding-top:8px;padding-bottom:40px;isolation:isolate}
+.hero .eyebrow{display:inline-flex;gap:10px;align-items:center;background:var(--espresso);color:var(--cream);padding:8px 14px;border-radius:999px}
+.hero .eyebrow b{width:8px;height:8px;border-radius:50%;background:var(--tangerine);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.display{font-size:var(--fs-hero);font-weight:900;text-transform:uppercase;text-align:center;line-height:.82;margin-top:22px;position:relative;z-index:1}
+.display .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.display .ln span{display:inline-block}
+.display .t{color:var(--tangerine)}
+.display em{font-style:italic;color:var(--leaf)}
+.stage{position:relative;height:clamp(340px,58vw,560px);margin-top:4px;z-index:2}
+a{color:inherit}
+.stage svg.crate{position:absolute;inset:auto 0 2% 0;margin:0 auto;width:min(88%,560px);height:auto;transform:none;filter:drop-shadow(0 30px 30px rgba(18,13,8,.3));z-index:2}
+.arc{position:absolute;left:0;right:0;margin-inline:auto;top:0;width:min(100%,760px);height:auto;z-index:5;pointer-events:none}
+.arc text{font-family:var(--font-display);font-weight:800;font-size:27px;letter-spacing:.16em;fill:var(--espresso);font-variation-settings:"SOFT" 100,"WONK" 1}
+.fl{position:absolute;z-index:3;will-change:transform}
+.fl svg{width:100%;height:auto;display:block}
+.sub{max-width:640px;margin:8px auto 0;text-align:center;color:var(--ink-soft);font-size:1.1rem}
+.pills{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;margin-top:22px;font-weight:700;font-size:.82rem;color:var(--ink-soft)}
+.trust span{display:inline-flex;gap:6px;align-items:center}
+.trust svg{width:16px;height:16px;color:var(--leaf)}
+
+/* marquee */
+.marq{background:var(--espresso);color:var(--cream);overflow:hidden;margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding-block:16px;transform:rotate(-1.4deg);margin-block:30px;width:calc(100% + 2*max(16px,env(safe-area-inset-left,0px)))}
+.marq .track>span{padding-right:40px}
+.marq .track{display:flex;width:max-content;gap:0;font-family:var(--font-display);font-weight:800;font-size:clamp(1.3rem,3vw,2rem);font-style:italic;white-space:nowrap;will-change:transform}
+.marq .track span{display:inline-flex;gap:40px;align-items:center}
+.marq .track b{color:var(--tangerine);font-style:normal}
+
+/* hub */
+section{padding-block:clamp(56px,9vw,110px)}
+.hub{background:var(--cream-deep);margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px));border-radius:48px 48px 0 0}
+.hub-head{display:grid;gap:14px;max-width:760px}
+.hub-head p{color:var(--ink-soft)}
+.tabs{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--espresso);border-radius:999px;padding:6px;margin-top:30px;max-width:640px}
+.tab{position:relative;z-index:1;border:0;background:transparent;color:var(--cream);padding:13px 8px;border-radius:999px;font-weight:800;font-size:.92rem;display:flex;gap:8px;align-items:center;justify-content:center;min-width:0;transition:color .25s}
+.tab svg{width:17px;height:17px;flex:none}
+.tab[aria-selected="true"]{color:var(--espresso)}
+.tab-ind{position:absolute;z-index:0;top:6px;bottom:6px;left:6px;border-radius:999px;background:var(--tangerine);width:calc((100% - 20px)/3);transition:transform .45s var(--ease-out),background .3s}
+@media(max-width:520px){.tab svg,.tab i{display:none}.tab{padding:14px 4px;font-size:.85rem}}
+.panel{margin-top:26px;display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:start}
+.panel[hidden]{display:none}
+@media(max-width:860px){.panel{grid-template-columns:1fr}}
+.card{background:var(--cream);border:2px solid var(--espresso);border-radius:var(--r-card);padding:clamp(20px,3vw,32px);min-width:0}
+.card.dark{background:var(--leaf);color:var(--cream);border-color:var(--leaf);box-shadow:var(--shadow)}
+.card h3{font-size:clamp(1.6rem,3vw,2.3rem);font-weight:800;margin-bottom:10px}
+.card .lead{color:var(--ink-soft);margin-bottom:20px}
+.card.dark .lead{color:rgba(246,234,212,.8)}
+.lbl-t{display:block;font-weight:800;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;margin:18px 0 8px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.opt{border:2px solid var(--espresso);background:transparent;border-radius:18px;padding:14px;text-align:left;display:grid;gap:2px;min-width:0;transition:background .2s,transform .2s var(--ease-out)}
+.opt b{font-family:var(--font-display);font-size:1.5rem;font-weight:800;line-height:1}
+.opt small{font-size:.8rem;color:var(--ink-soft)}
+.opt:hover{transform:translateY(-3px)}
+.opt[aria-pressed="true"]{background:var(--espresso);color:var(--cream)}
+.opt[aria-pressed="true"] small{color:rgba(246,234,212,.75)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.stepper{display:inline-flex;align-items:center;border:2px solid var(--espresso);border-radius:999px;overflow:hidden}
+.stepper button{border:0;background:transparent;width:48px;height:48px;display:grid;place-items:center}
+.stepper button:hover{background:var(--tangerine)}
+.stepper output{min-width:54px;text-align:center;font-weight:800;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.stepper svg{width:18px;height:18px}
+.field{display:grid;gap:6px;min-width:0}
+.field label{font-weight:800;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+.field input,.field select,.field textarea{font:inherit;width:100%;min-width:0;border:2px solid var(--espresso);background:var(--cream);color:var(--espresso);border-radius:14px;padding:12px 14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.check{display:flex;gap:10px;align-items:center;margin-top:16px;font-weight:700;font-size:.95rem}
+.check input{width:20px;height:20px;accent-color:var(--tangerine)}
+.sum{display:grid;gap:10px;font-variant-numeric:tabular-nums}
+.sum div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed rgba(246,234,212,.35);padding-bottom:8px}
+.sum .tot{border:0;font-family:var(--font-display);font-weight:900;font-size:1.8rem;flex-wrap:wrap;line-height:1.1;padding-top:6px;color:var(--tangerine-hi)}
+.sum .tot span:first-child{font-size:.8rem;font-family:var(--font-body);letter-spacing:.14em;text-transform:uppercase;align-self:center;color:var(--cream)}
+.note{font-size:.8rem;opacity:.75;margin-top:12px}
+.stack{display:grid;gap:10px;margin-top:18px}
+.stack .btn{justify-content:center;width:100%}
+.card.dark .btn{border-color:var(--cream)}
+.card.dark .btn.primary{border-color:var(--tangerine)}
+.msg{background:var(--cream);color:var(--espresso);border-radius:22px 22px 22px 4px;padding:16px 18px;font-size:.95rem;white-space:pre-wrap;word-break:break-word;margin-top:14px;box-shadow:var(--shadow);min-height:120px}
+.chat{background:#0b3a2a;border-radius:var(--r-card);padding:20px;color:var(--cream)}
+.chat .hd{display:flex;gap:10px;align-items:center;font-weight:800;margin-bottom:4px}
+.chat .hd i{width:36px;height:36px;border-radius:50%;background:var(--tangerine);display:grid;place-items:center;color:var(--espresso);font-style:normal;font-family:var(--font-display);font-weight:900}
+.chat small{opacity:.7}
+.tbl-wrap{overflow-x:auto;margin-top:14px;border-radius:16px;border:2px solid rgba(246,234,212,.4)}
+table{width:100%;border-collapse:collapse;font-size:.85rem;font-variant-numeric:tabular-nums;min-width:480px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid rgba(246,234,212,.25);vertical-align:top}
+th{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--tangerine-hi)}
+tr:last-child td{border-bottom:0}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 86px);transform:translate(-50%,20px);background:var(--espresso);color:var(--cream);padding:12px 20px;border-radius:999px;font-weight:700;font-size:.9rem;opacity:0;pointer-events:none;z-index:50;max-width:calc(100vw - 32px);text-align:center;transition:.35s var(--ease-out)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* harvest cards */
+.promise{background:var(--cream)}
+.promise-head{display:grid;gap:12px;max-width:700px;margin-bottom:40px}
+.deck{display:grid;gap:0;padding-bottom:6vh}
+.pc{position:sticky;top:calc(12vh + var(--i)*22px);min-height:min(62vh,440px);border:2px solid var(--espresso);border-radius:36px;padding:clamp(22px,4vw,48px);display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;box-shadow:var(--shadow);transform:rotate(var(--rot));margin-bottom:6vh;will-change:transform;transform-origin:50% 100%}
+.pc h3{font-size:clamp(2.2rem,6vw,4.8rem);font-weight:900;max-width:11ch}
+.pc p{max-width:44ch;margin-top:16px;font-size:1.05rem}
+.pc .tag{display:inline-block;margin-bottom:16px;border:2px solid currentColor;border-radius:999px;padding:5px 12px}
+.pc .ico{width:clamp(90px,20vw,230px);height:auto}
+.pc.c1{background:var(--tangerine);color:var(--espresso);--rot:-3deg}
+.pc.c2{background:var(--leaf);color:var(--cream);--rot:2.5deg;border-color:var(--leaf)}
+.pc.c3{background:var(--espresso);color:var(--cream);--rot:-2deg}
+.pc.c4{background:var(--cream-deep);color:var(--espresso);--rot:3deg}
+@media(max-width:620px){.pc{grid-template-columns:1fr;min-height:340px}.pc .ico{width:90px;order:-1}}
+
+.pc::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--espresso);opacity:var(--dim,0);pointer-events:none}
+.btn,.tab,.opt,.stepper button,.qa button,.bar button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+
+/* orchard story + photo slots */
+.story{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,64px);align-items:center}
+@media(max-width:900px){.story{grid-template-columns:1fr}}
+.story-copy{display:grid;gap:18px;min-width:0}
+.story-copy p{color:var(--ink-soft);max-width:52ch}
+.story-copy .pull{font-family:var(--font-display);font-style:italic;font-weight:700;font-size:clamp(1.3rem,2.6vw,1.8rem);line-height:1.2;color:var(--leaf);border-left:5px solid var(--tangerine);padding-left:16px;max-width:30ch}
+.photos{align-items:start;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(12px,2vw,20px);min-width:0}
+.ph{margin:0;position:relative;min-width:0}
+.ph .frame{position:relative;overflow:hidden;border:2px solid var(--espresso);border-radius:24px;box-shadow:var(--shadow);background:repeating-linear-gradient(135deg,var(--cream-deep) 0 14px,var(--cream) 14px 28px);aspect-ratio:var(--ar,4/3)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ph figcaption{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;justify-content:space-between;margin-top:10px;font-size:.8rem;font-weight:700;color:var(--ink-soft)}
+.ph figcaption code{font-family:ui-monospace,Menlo,monospace;font-size:.72rem;background:var(--espresso);color:var(--cream);padding:2px 8px;border-radius:999px;display:none}
+.ph.is-guide figcaption code{display:inline-block}
+.ph-orchard{grid-column:1/-1;--ar:4/3;transform:rotate(-1.6deg)}
+.ph-crate{grid-column:1/4;--ar:4/3;transform:rotate(1.8deg)}
+.ph-close{grid-column:4/7;--ar:1/1;transform:rotate(-2.2deg)}
+@media(max-width:520px){.ph .frame{border-radius:16px}.ph figcaption{font-size:.72rem}}
+
+/* faq */
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px}
+@media(max-width:860px){.faq{grid-template-columns:1fr}}
+.qa{border-top:2px solid var(--espresso)}
+.qa:last-child{border-bottom:2px solid var(--espresso)}
+.qa button{width:100%;background:none;border:0;text-align:left;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:22px 0;font-family:var(--font-display);font-weight:800;font-size:clamp(1.15rem,2.4vw,1.6rem);line-height:1.15}
+.qa .pl{flex:none;width:38px;height:38px;border-radius:50%;background:var(--tangerine);display:grid;place-items:center;transition:transform .35s var(--ease-out)}
+.qa .pl svg{width:18px;height:18px}
+.qa .a{height:0;overflow:hidden}
+.qa .a p{padding:0 0 22px;color:var(--ink-soft);max-width:60ch}
+
+/* footer */
+footer{background:var(--espresso);color:var(--cream);margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px));border-radius:48px 48px 0 0;padding-block:clamp(56px,9vw,100px) calc(env(safe-area-inset-bottom,0px) + 110px);overflow:hidden}
+.big{font-family:var(--font-display);font-weight:900;font-size:clamp(3.4rem,15vw,12rem);line-height:.85;letter-spacing:-.03em;font-variation-settings:"SOFT" 100,"WONK" 1;text-wrap:balance}
+.big em{color:var(--tangerine)}
+.flink{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;margin-top:48px;border-top:1px solid rgba(246,234,212,.2);padding-top:28px}
+.flink h4{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--tangerine);margin:0 0 10px}
+.flink a,.flink p{display:block;color:var(--cream);text-decoration:none;font-weight:500;margin-bottom:6px;overflow-wrap:anywhere}
+.flink a:hover{color:var(--tangerine-hi)}
+.copy{margin-top:40px;font-size:.8rem;opacity:.6;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+
+/* mobile bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;gap:8px;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:var(--espresso)}
+.bar button{flex:1;border:0;border-radius:999px;padding:12px 6px;font-weight:800;font-size:.8rem;display:flex;gap:6px;align-items:center;justify-content:center;min-width:0;background:var(--cream);color:var(--espresso)}
+.bar button.o{background:var(--tangerine)}
+.bar svg{width:16px;height:16px}
+@media(max-width:760px){.bar{display:flex}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero .eyebrow b{animation:none}}
+html{overflow-x:clip}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="gk" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#FFA860"/><stop offset=".55" stop-color="#F46A1F"/><stop offset="1" stop-color="#C84A0B"/></radialGradient>
+    <radialGradient id="gs" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFD9A0"/><stop offset="1" stop-color="#FF9A45"/></radialGradient>
+    <linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F7A4D"/><stop offset="1" stop-color="#1F4E32"/></linearGradient>
+    <symbol id="kin" viewBox="0 0 100 100">
+      <circle cx="50" cy="52" r="46" fill="url(#gk)"/>
+      <ellipse cx="34" cy="32" rx="14" ry="8" fill="#fff" opacity=".28" transform="rotate(-30 34 32)"/>
+      <circle cx="50" cy="12" r="5" fill="#1F4E32"/>
+      <path d="M50 12 C58 2 70 4 74 10 C66 16 56 16 50 12Z" fill="url(#gl)"/>
+    </symbol>
+    <symbol id="slc" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="48" fill="#F46A1F"/>
+      <circle cx="50" cy="50" r="42" fill="#FFE7C2"/>
+      <g fill="url(#gs)" stroke="#FFE7C2" stroke-width="2.5">
+        <path d="M50 50 L50 11 A39 39 0 0 1 77.6 22.4Z"/><path d="M50 50 L77.6 22.4 A39 39 0 0 1 89 50Z"/>
+        <path d="M50 50 L89 50 A39 39 0 0 1 77.6 77.6Z"/><path d="M50 50 L77.6 77.6 A39 39 0 0 1 50 89Z"/>
+        <path d="M50 50 L50 89 A39 39 0 0 1 22.4 77.6Z"/><path d="M50 50 L22.4 77.6 A39 39 0 0 1 11 50Z"/>
+        <path d="M50 50 L11 50 A39 39 0 0 1 22.4 22.4Z"/><path d="M50 50 L22.4 22.4 A39 39 0 0 1 50 11Z"/>
+      </g>
+      <circle cx="50" cy="50" r="4" fill="#FFE7C2"/>
+    </symbol>
+    <symbol id="lf" viewBox="0 0 100 60">
+      <path d="M4 30 C24 -6 70 -6 96 30 C70 66 24 66 4 30Z" fill="url(#gl)"/>
+      <path d="M4 30 H92" stroke="#F6EAD4" stroke-width="2" opacity=".5" fill="none"/>
+      <path d="M30 30 L44 14 M48 30 L62 12 M30 30 L44 46 M48 30 L62 48" stroke="#F6EAD4" stroke-width="1.5" opacity=".4" fill="none"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+<header class="nav">
+  <a class="logo" href="#top" aria-label="Fateh Farms home"><svg class="lg6" viewBox="0 0 300 100" aria-hidden="true"><text x="150" y="62" text-anchor="middle" class="lg-f" font-weight="900" font-size="54" textLength="172" lengthAdjust="spacingAndGlyphs" fill="currentColor">FATEH</text><use href="#kin" x="232" y="2" width="32" height="32"/><text x="157" y="94" text-anchor="middle" class="lg-b" font-weight="800" font-size="15" letter-spacing="14" fill="#F46A1F">FARMS</text><use href="#lf" x="20" y="22" width="40" height="24" transform="rotate(-30 40 34)"/></svg></a>
+  <nav class="navlinks" aria-label="Primary">
+    <a class="small hide-s" href="#hub" data-go="retail">Retail</a>
+    <a class="small hide-s" href="#hub" data-go="wholesale">Wholesale</a>
+    <a class="small hide-s" href="#harvest">Harvest</a>
+    <a class="small" href="#faq">FAQ</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero" style="padding-top:8px">
+  <div style="text-align:center"><span class="eyebrow"><b></b>Sargodha &middot; Harvest 2026 is live</span></div>
+  <h1 class="display" aria-label="Fateh Farms">
+    <span class="ln"><span class="w">Fateh</span></span>
+    <span class="ln"><span class="w t">Farms</span></span>
+  </h1>
+
+  <div class="stage" id="stage">
+    <svg class="arc" viewBox="0 0 760 200" aria-hidden="true">
+      <path id="arcp" d="M30 190 Q380 -50 730 190" fill="none"/>
+      <text><textPath href="#arcp" startOffset="50%" text-anchor="middle">SARGODHA'S FINEST KINNOW</textPath></text>
+    </svg>
+
+    <div class="fl" data-depth="0.5" style="left:4%;top:20%;width:clamp(60px,13vw,130px)"><svg viewBox="0 0 100 100" style="transform:rotate(-14deg)"><use href="#kin"/></svg></div>
+    <div class="fl" data-depth="0.9" style="right:3%;top:16%;width:clamp(70px,15vw,150px)"><svg viewBox="0 0 100 100" class="spin"><use href="#slc"/></svg></div>
+    <div class="fl" data-depth="0.7" style="left:10%;bottom:6%;width:clamp(64px,12vw,120px)"><svg viewBox="0 0 100 100" class="spin" style="transform:rotate(30deg)"><use href="#slc"/></svg></div>
+    <div class="fl" data-depth="0.4" style="right:9%;bottom:4%;width:clamp(56px,11vw,110px)"><svg viewBox="0 0 100 100"><use href="#kin"/></svg></div>
+    <div class="fl" data-depth="1.1" style="left:15%;top:44%;width:clamp(50px,9vw,95px)"><svg viewBox="0 0 100 60" style="transform:rotate(-32deg)"><use href="#lf"/></svg></div>
+    <div class="fl" data-depth="1.3" style="right:14%;top:42%;width:clamp(44px,8vw,85px)"><svg viewBox="0 0 100 60" style="transform:rotate(24deg)"><use href="#lf"/></svg></div>
+    <div class="fl" data-depth="0.8" style="left:2%;bottom:34%;width:clamp(40px,7vw,70px)"><svg viewBox="0 0 100 60" style="transform:rotate(60deg)"><use href="#lf"/></svg></div>
+    <div class="fl" data-depth="1.0" style="right:1%;bottom:36%;width:clamp(40px,7vw,70px)"><svg viewBox="0 0 100 60" style="transform:rotate(-50deg)"><use href="#lf"/></svg></div>
+
+    <svg class="crate" id="crate" viewBox="0 0 560 420" role="img" aria-label="Illustrated Fateh Farms wooden crate of Kinnows">
+      <ellipse cx="280" cy="398" rx="220" ry="14" fill="#120D08" opacity=".18"/>
+      <g>
+        <use href="#kin" x="70" y="40" width="110" height="110"/>
+        <use href="#kin" x="170" y="20" width="120" height="120"/>
+        <use href="#kin" x="280" y="34" width="115" height="115"/>
+        <use href="#kin" x="380" y="52" width="105" height="105"/>
+        <use href="#kin" x="120" y="86" width="105" height="105"/>
+        <use href="#kin" x="240" y="82" width="110" height="110"/>
+        <use href="#kin" x="340" y="92" width="100" height="100"/>
+        <use href="#lf" x="60" y="100" width="70" height="42" transform="rotate(-20 95 120)"/>
+        <use href="#lf" x="430" y="104" width="76" height="46" transform="rotate(18 468 126)"/>
+      </g>
+      <rect x="40" y="170" width="480" height="210" rx="12" fill="#B8763A"/>
+      <g fill="#D9A064">
+        <rect x="40" y="188" width="480" height="52" rx="4"/>
+        <rect x="40" y="248" width="480" height="52" rx="4"/>
+        <rect x="40" y="308" width="480" height="62" rx="4"/>
+      </g>
+      <g stroke="#7A4A1E" stroke-width="2" opacity=".35" fill="none">
+        <path d="M60 204 H300 M340 214 H500 M60 266 H190 M240 276 H500 M70 328 H260 M300 340 H490"/>
+      </g>
+      <rect x="40" y="160" width="480" height="26" rx="8" fill="#9A5E2B"/>
+      <rect x="40" y="170" width="38" height="210" rx="8" fill="#9A5E2B"/>
+      <rect x="482" y="170" width="38" height="210" rx="8" fill="#9A5E2B"/>
+      <g fill="#120D08" opacity=".55"><circle cx="59" cy="200" r="4"/><circle cx="59" cy="270" r="4"/><circle cx="59" cy="345" r="4"/><circle cx="501" cy="200" r="4"/><circle cx="501" cy="270" r="4"/><circle cx="501" cy="345" r="4"/></g>
+      <g transform="rotate(-2 280 270)">
+        <rect x="120" y="212" width="320" height="120" rx="14" fill="#F6EAD4" stroke="#120D08" stroke-width="4"/>
+        <text x="280" y="268" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="900" font-size="44" fill="#120D08" style="font-variation-settings:'SOFT' 100,'WONK' 1">FATEH FARMS</text>
+        <rect x="150" y="280" width="260" height="3" fill="#F46A1F"/>
+        <text x="280" y="306" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="15" letter-spacing="3" fill="#1F4E32">SARGODHA &#183; KINNOW &#183; 10 KG</text>
+      </g>
+    </svg>
+  </div>
+
+  <p class="sub">Kinnows from our own Sargodha orchards, hand-picked at peak sweetness and sent straight to you. No cold-storage middlemen. No wax shine. Just fruit that tastes like December.</p>
+
+  <div class="pills">
+    <a class="btn primary mag" href="#hub" data-go="retail"><span class="in"><i data-lucide="gift"></i>Order Retail Box</span></a>
+    <a class="btn leaf mag" href="#hub" data-go="wholesale"><span class="in"><i data-lucide="container"></i>Bulk / Export Quote</span></a>
+    <a class="btn mag" href="#hub" data-go="whatsapp"><span class="in"><i data-lucide="message-circle"></i>Order on WhatsApp</span></a>
+  </div>
+  <div class="trust">
+    <span><i data-lucide="trees"></i>Orchard-direct</span>
+    <span><i data-lucide="hand"></i>Graded by hand</span>
+    <span><i data-lucide="truck"></i>Dispatched from Sargodha</span>
+  </div>
+</section>
+</div>
+
+<div class="marq" aria-hidden="true"><div class="track" id="track">
+  <span>Sargodha <b>&#9679;</b> Brix-tested <b>&#9679;</b> Hand-picked <b>&#9679;</b> Zero wax <b>&#9679;</b> Orchard to door <b>&#9679;</b> Winter 2026 <b>&#9679;</b></span>
+  <span>Sargodha <b>&#9679;</b> Brix-tested <b>&#9679;</b> Hand-picked <b>&#9679;</b> Zero wax <b>&#9679;</b> Orchard to door <b>&#9679;</b> Winter 2026 <b>&#9679;</b></span>
+  <span>Sargodha <b>&#9679;</b> Brix-tested <b>&#9679;</b> Hand-picked <b>&#9679;</b> Zero wax <b>&#9679;</b> Orchard to door <b>&#9679;</b> Winter 2026 <b>&#9679;</b></span>
+</div></div>
+
+<section class="hub" id="hub">
+<div class="wrap">
+  <div class="hub-head">
+    <span class="eyebrow" style="color:var(--leaf)">Buyer hub</span>
+    <h2>Pick how you buy. We handle the rest.</h2>
+    <p>A kitchen crate, a container, or a quick text. Each path ends with a real person at the orchard confirming your order.</p>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Buyer type">
+    <span class="tab-ind" id="ind"></span>
+    <button class="tab" role="tab" id="t-retail" aria-controls="p-retail" aria-selected="true" data-tab="retail"><i data-lucide="gift"></i><span class="lbl">Retail</span></button>
+    <button class="tab" role="tab" id="t-wholesale" aria-controls="p-wholesale" aria-selected="false" data-tab="wholesale" tabindex="-1"><i data-lucide="container"></i><span class="lbl">Wholesale</span></button>
+    <button class="tab" role="tab" id="t-whatsapp" aria-controls="p-whatsapp" aria-selected="false" data-tab="whatsapp" tabindex="-1"><i data-lucide="message-circle"></i><span class="lbl">WhatsApp</span></button>
+  </div>
+
+  <!-- RETAIL -->
+  <div class="panel" id="p-retail" role="tabpanel" aria-labelledby="t-retail">
+    <div class="card">
+      <h3>Boxes for your table. Boxes for your people.</h3>
+      <p class="lead">Packed to order, not pulled off a warehouse shelf. Pick a size, set the quantity, add a gift note if it is for someone special.</p>
+      <span class="lbl-t">Box size</span>
+      <div class="opts" id="r-sizes">
+        <button class="opt" data-kg="5" aria-pressed="true"><b>5 kg</b></button>
+        <button class="opt" data-kg="10" aria-pressed="false"><b>10 kg</b></button>
+      </div>
+      <span class="lbl-t">Quantity</span>
+      <div class="row">
+        <div class="stepper" role="group" aria-label="Retail quantity">
+          <button type="button" data-step="-1" data-for="r" aria-label="Fewer boxes"><i data-lucide="minus"></i></button>
+          <output id="r-qty" aria-live="polite">1</output>
+          <button type="button" data-step="1" data-for="r" aria-label="More boxes"><i data-lucide="plus"></i></button>
+        </div>
+        <span style="color:var(--ink-soft);font-size:.9rem">boxes</span>
+      </div>
+      <div class="grid2" style="margin-top:6px">
+        <div class="field"><label for="r-city">Deliver to</label>
+          <select id="r-city"><option>Islamabad</option><option>Rawalpindi</option><option>Lahore</option><option>Faisalabad</option><option>Karachi</option><option>Sargodha</option></select></div>
+        <div class="field"><label for="r-name">Your name</label><input id="r-name" placeholder="e.g. Ayesha Khan" autocomplete="name"></div>
+      </div>
+      <label class="check"><input type="checkbox" id="r-gift"> Hand-wrap as a gift, with a handwritten note (+ PKR 400 per box)</label>
+      <div class="field" id="r-notewrap" style="margin-top:12px" hidden><label for="r-note">Gift note</label><input id="r-note" maxlength="90" placeholder="Winter greetings from Sargodha"></div>
+    </div>
+
+    <div class="card dark">
+      <h3>Your order</h3>
+      <div class="sum" id="r-sum"></div>
+      <div class="stack">
+        <button class="btn primary mag" id="r-send" type="button"><span class="in"><i data-lucide="message-circle"></i>Confirm order on WhatsApp</span></button>
+        <button class="btn mag" id="r-copy" type="button"><span class="in"><i data-lucide="copy"></i>Copy order summary</span></button>
+      </div>
+      <p class="note">Final prices and delivery days are confirmed with you before dispatch. Pay by bank transfer or cash on delivery.</p>
+    </div>
+  </div>
+
+  <!-- WHOLESALE -->
+  <div class="panel" id="p-wholesale" role="tabpanel" aria-labelledby="t-wholesale" hidden>
+    <div class="card">
+      <h3>Pallets and containers, specified before they ship.</h3>
+      <p class="lead">Tell us grade, Brix, packing and port. We reply with a written quote and a sample plan, not a brochure.</p>
+      <form id="w-form" novalidate>
+        <div class="grid2">
+          <div class="field"><label for="w-grade">Grade</label><select id="w-grade"><option value="A">Grade A, Export</option><option value="B">Grade B, Retail</option><option value="C">Grade C, Juice</option></select></div>
+          <div class="field"><label for="w-pack">Packaging</label><input id="w-pack" value="8-10 kg ventilated carton" readonly></div>
+          
+          <div class="field"><label for="w-unit">Quantity unit</label><input id="w-unit" value="40 ft reefer containers" readonly></div>
+        </div>
+        <span class="lbl-t">Quantity</span>
+        <div class="row">
+          <div class="stepper" role="group" aria-label="Wholesale quantity">
+            <button type="button" data-step="-1" data-for="w" aria-label="Decrease"><i data-lucide="minus"></i></button>
+            <output id="w-qty" aria-live="polite">1</output>
+            <button type="button" data-step="1" data-for="w" aria-label="Increase"><i data-lucide="plus"></i></button>
+          </div>
+          <span id="w-unitlbl" style="color:var(--ink-soft);font-size:.9rem">40 ft reefers</span>
+        </div>
+        <div class="grid2" style="margin-top:16px">
+          <div class="field"><label for="w-co">Company</label><input id="w-co" placeholder="Company name" autocomplete="organization"></div>
+          <div class="field"><label for="w-dest">Destination port</label><input id="w-dest" placeholder="e.g. Dubai, Jebel Ali"></div>
+          <div class="field"><label for="w-contact">Email or phone</label><input id="w-contact" placeholder="How we reach you" autocomplete="email"></div>
+          <div class="field"><label for="w-date">Target ship date</label><input id="w-date" type="date"></div>
+        </div>
+        <div class="stack" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+          <button class="btn primary mag" type="submit"><span class="in"><i data-lucide="send"></i>Request written quote</span></button>
+        </div>
+        <p id="w-err" role="alert" style="color:#b3320a;font-weight:700;margin-top:10px" hidden></p>
+      </form>
+    </div>
+
+    <div class="card dark">
+      <h3>Quote estimator</h3>
+      <div class="sum" id="w-sum"></div>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Grade</th><th>Size</th><th>Brix</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr><td>A</td><td>60&ndash;70 mm</td><td>11&deg;+</td><td>Export, gifting</td></tr>
+          <tr><td>B</td><td>50&ndash;60 mm</td><td>10&deg;+</td><td>Everyday eating</td></tr>
+          <tr><td>C</td><td>Mixed</td><td>9&deg;+</td><td>Juice, processing</td></tr>
+        </tbody></table></div>
+      <p class="note">Cold-chain packing: ventilated cartons, 1,350 kg pallets, 20 pallets per 40 ft reefer (27 t), held at a set transit temperature. Figures are illustrative. Your written quote is the binding one.</p>
+      <div id="w-done" hidden>
+        <div class="msg" id="w-summary" style="min-height:0"></div>
+        <div class="stack">
+          <button class="btn primary mag" id="w-wa" type="button"><span class="in"><i data-lucide="message-circle"></i>Send this on WhatsApp too</span></button>
+          <button class="btn mag" id="w-copy" type="button"><span class="in"><i data-lucide="copy"></i>Copy quote request</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHATSAPP -->
+  <div class="panel" id="p-whatsapp" role="tabpanel" aria-labelledby="t-whatsapp" hidden>
+    <div class="card">
+      <h3>Skip the form. Just text us.</h3>
+      <p class="lead">Choose the size and quantity. We write the message for you and open WhatsApp, ready to send.</p>
+      <span class="lbl-t">Size</span>
+      <div class="opts" id="m-sizes">
+        <button class="opt" data-size="5 kg box" aria-pressed="false"><b>5 kg</b><small>Gift box</small></button>
+        <button class="opt" data-size="10 kg box" aria-pressed="true"><b>10 kg</b><small>Household</small></button>
+        <button class="opt" data-size="20 kg crate" aria-pressed="false"><b>20 kg</b><small>Family crate</small></button>
+      </div>
+      <span class="lbl-t">Quantity</span>
+      <div class="row">
+        <div class="stepper" role="group" aria-label="WhatsApp quantity">
+          <button type="button" data-step="-1" data-for="m" aria-label="Fewer"><i data-lucide="minus"></i></button>
+          <output id="m-qty" aria-live="polite">2</output>
+          <button type="button" data-step="1" data-for="m" aria-label="More"><i data-lucide="plus"></i></button>
+        </div>
+      </div>
+      <div class="grid2" style="margin-top:6px">
+        <div class="field"><label for="m-city">City or area</label><input id="m-city" value="Islamabad" autocomplete="address-level2"></div>
+        <div class="field"><label for="m-name">Your name</label><input id="m-name" placeholder="Optional" autocomplete="name"></div>
+      </div>
+    </div>
+    <div class="chat">
+      <div class="hd"><i>F</i><div>Fateh Farms<br><small>Replies from the orchard</small></div></div>
+      <div class="msg" id="m-msg" aria-live="polite"></div>
+      <div class="stack">
+        <button class="btn primary mag" id="m-open" type="button"><span class="in"><i data-lucide="message-circle"></i>Open WhatsApp</span></button>
+        <button class="btn mag" id="m-copy" type="button" style="background:transparent;color:var(--cream)"><span class="in"><i data-lucide="copy"></i>Copy message</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<div class="wrap">
+<section class="story" id="orchard">
+  <div class="story-copy">
+    <span class="eyebrow" style="color:var(--leaf)">Orchard story</span>
+    <h2>Sargodha, in one segment.</h2>
+    <p>Sargodha is Pakistan's citrus heartland, and Kinnow is the fruit it is known for. Our trees stand in our own orchards, tended by the same hands that pick the fruit.</p>
+    <p>Kinnow is a sharp-sweet mandarin hybrid. It needs the cold nights of a Punjab winter to turn its rind deep orange and balance sugar against acid. We do not rush it.</p>
+    <p class="pull">And yes, Kinnows have seeds. That is the old-variety flavour.</p>
+  </div>
+  <div class="photos">
+    <figure class="ph ph-orchard" data-guide="orchard">
+      <div class="frame"><img src="./assets/orchard.jpg" alt="Rows of Kinnow trees at golden hour in a Fateh Farms orchard near Sargodha" width="1600" height="1200" loading="lazy" decoding="async"></div>
+      <figcaption><span>Our rows, Sargodha</span><code>./assets/orchard.jpg</code></figcaption>
+    </figure>
+    <figure class="ph ph-crate" data-guide="crate">
+      <div class="frame"><img src="./assets/crate.jpg" alt="Wooden Fateh Farms crate packed with fresh Kinnows" width="1600" height="1200" loading="lazy" decoding="async"></div>
+      <figcaption><span>Packed to order</span><code>./assets/crate.jpg</code></figcaption>
+    </figure>
+    <figure class="ph ph-close" data-guide="kinnow">
+      <div class="frame"><img src="./assets/kinnow-close.jpg" alt="Close-up of a halved Kinnow with peel curling away" width="1200" height="1200" loading="lazy" decoding="async"></div>
+      <figcaption><span>Peeled in your hands</span><code>./assets/kinnow-close.jpg</code></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="promise" id="harvest">
+  <div class="promise-head">
+    <span class="eyebrow" style="color:var(--tangerine)">The harvest promise</span>
+    <h2>Four things we do that a warehouse can't.</h2>
+  </div>
+  <div class="deck" id="deck">
+    <article class="pc c1" style="--i:0">
+      <div><span class="eyebrow tag">Promise one</span><h3>Tree-ripened in Sargodha</h3><p>Kinnow needs the cold nights of a Punjab winter to deepen its rind and balance sugar against acid. We wait for the fruit, not the calendar.</p></div>
+      <svg class="ico" viewBox="0 0 100 100" aria-hidden="true"><use href="#kin"/></svg>
+    </article>
+    <article class="pc c2" style="--i:1">
+      <div><span class="eyebrow tag">Promise two</span><h3>Zero wax, hand-sorted</h3><p>Pickers cut each stem with clippers because pulling bruises. Every fruit is sorted by hand in the orchard and graded again in our packhouse. No wax shine.</p></div>
+      <svg class="ico" viewBox="0 0 100 60" aria-hidden="true"><use href="#lf"/></svg>
+    </article>
+    <article class="pc c3" style="--i:2">
+      <div><span class="eyebrow tag">Promise three</span><h3>48-hour orchard to door</h3><p>Picked, packed to order and dispatched from Sargodha within two days, so the box you open was on a tree earlier this week.</p></div>
+      <svg class="ico" viewBox="0 0 100 100" aria-hidden="true"><use href="#slc"/></svg>
+    </article>
+    <article class="pc c4" style="--i:3">
+      <div><span class="eyebrow tag">Promise four</span><h3>Brix you can ask for</h3><p>Sweetness is measured from field samples before dispatch. Wholesale buyers get readings and grading photos with the quote, so the spec is on paper before the fruit moves.</p></div>
+      <svg class="ico" viewBox="0 0 100 100" aria-hidden="true"><use href="#kin"/></svg>
+    </article>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div style="display:grid;gap:14px;align-content:start">
+    <span class="eyebrow" style="color:var(--leaf)">Questions</span>
+    <h2>Before you order.</h2>
+    <p style="color:var(--ink-soft)">Not here? Text us on WhatsApp and we will answer the same day.</p>
+  </div>
+  <div id="faqlist">
+    <div class="qa"><button type="button" aria-expanded="true" aria-controls="a1" id="q1">When is Kinnow at its best, and how long does it keep?<span class="pl"><i data-lucide="plus"></i></span></button>
+      <div class="a" id="a1" role="region" aria-labelledby="q1"><p>Sweetness peaks from mid-December to late January. Stored somewhere cool and dry, the fruit keeps two to three weeks. Do not seal it in plastic in the fridge, because the rind needs to breathe. And yes, Kinnows have seeds. That is the old-variety flavour.</p></div></div>
+    <div class="qa"><button type="button" aria-expanded="false" aria-controls="a2" id="q2">Can I get a sample or spec sheet before I commit to a pallet?<span class="pl"><i data-lucide="plus"></i></span></button>
+      <div class="a" id="a2" role="region" aria-labelledby="q2"><p>Yes. Request a quote in the Wholesale tab and ask for a sample carton, Brix readings and grading photos. Tell us your destination port and we will advise on packing and transit time.</p></div></div>
+    <div class="qa"><button type="button" aria-expanded="false" aria-controls="a3" id="q3">How do ordering and delivery work for a household box?<span class="pl"><i data-lucide="plus"></i></span></button>
+      <div class="a" id="a3" role="region" aria-labelledby="q3"><p>Choose a box in the Retail tab, or message us on WhatsApp. We confirm price, address and dispatch day with you, pack on the next dispatch day, and send it from Sargodha. Payment is by bank transfer or cash on delivery.</p></div></div>
+  </div>
+</section>
+</div>
+</main>
+
+<footer id="contact">
+<div class="wrap">
+  <svg class="foot-logo" viewBox="0 0 300 100" role="img" aria-label="Fateh Farms"><text x="150" y="62" text-anchor="middle" class="lg-f" font-weight="900" font-size="54" textLength="172" lengthAdjust="spacingAndGlyphs" fill="currentColor">FATEH</text><use href="#kin" x="232" y="2" width="32" height="32"/><text x="157" y="94" text-anchor="middle" class="lg-b" font-weight="800" font-size="15" letter-spacing="14" fill="#F46A1F">FARMS</text><use href="#lf" x="20" y="22" width="40" height="24" transform="rotate(-30 40 34)"/></svg>
+  <p class="eyebrow" style="color:var(--tangerine);margin-bottom:18px">Harvest 2026 &middot; Sargodha</p>
+  <div class="big">Taste the <em>season.</em></div>
+  <div class="pills" style="justify-content:flex-start;margin-top:34px">
+    <a class="btn primary mag" href="#hub" data-go="retail"><span class="in"><i data-lucide="gift"></i>Order a box</span></a>
+    <a class="btn mag" href="#hub" data-go="wholesale" style="background:transparent;color:var(--cream);border-color:var(--cream)"><span class="in"><i data-lucide="container"></i>Bulk quote</span></a>
+    <a class="btn mag" href="#hub" data-go="whatsapp" style="background:var(--leaf);color:var(--cream);border-color:var(--leaf)"><span class="in"><i data-lucide="message-circle"></i>WhatsApp us</span></a>
+  </div>
+  <div class="flink">
+    <div><h4>Web</h4><p style="font-family:var(--font-display);font-weight:800;font-size:1.6rem">fateh.farm</p></div>
+    <div><h4>WhatsApp</h4><p id="f-phone"></p><button class="btn mag" id="f-copy" type="button" style="margin-top:6px;padding:8px 14px;background:transparent;color:var(--cream);border-color:rgba(246,234,212,.4);font-size:.8rem"><span class="in"><i data-lucide="copy"></i>Copy number</span></button></div>
+    <div><h4>Orchards</h4><p>Sargodha, Punjab, Pakistan</p><p>Harvest runs late November to February</p></div>
+    <div><h4>Trade desk</h4><p>Quotes answered in writing. Samples and Brix readings on request.</p></div>
+  </div>
+  <div class="copy"><span>&copy; 2026 Fateh Farms. Grown in Sargodha.</span><span>Prices and specs shown are examples until confirmed in your quote.</span></div>
+</div>
+</footer>
+
+<div class="bar" aria-label="Quick order">
+  <button class="o" type="button" data-go="retail"><i data-lucide="gift"></i>Order</button>
+  <button type="button" data-go="wholesale"><i data-lucide="container"></i>Quote</button>
+  <button type="button" data-go="whatsapp"><i data-lucide="message-circle"></i>WhatsApp</button>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script>
+(function(){
+"use strict";
+var GUIDES={"crate": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1600 1200\" width=\"1600\" height=\"1200\"><defs>\n<radialGradient id=\"gk\" cx=\"35%\" cy=\"30%\" r=\"75%\"><stop offset=\"0\" stop-color=\"#FFA860\"/><stop offset=\".55\" stop-color=\"#F46A1F\"/><stop offset=\"1\" stop-color=\"#C84A0B\"/></radialGradient>\n<radialGradient id=\"gs\" cx=\"50%\" cy=\"50%\" r=\"50%\"><stop offset=\"0\" stop-color=\"#FFD9A0\"/><stop offset=\"1\" stop-color=\"#FF9A45\"/></radialGradient>\n<linearGradient id=\"gl\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#2F7A4D\"/><stop offset=\"1\" stop-color=\"#1F4E32\"/></linearGradient>\n<symbol id=\"kin\" viewBox=\"0 0 100 100\"><circle cx=\"50\" cy=\"52\" r=\"46\" fill=\"url(#gk)\"/><ellipse cx=\"34\" cy=\"32\" rx=\"14\" ry=\"8\" fill=\"#fff\" opacity=\".28\" transform=\"rotate(-30 34 32)\"/><circle cx=\"50\" cy=\"12\" r=\"5\" fill=\"#1F4E32\"/><path d=\"M50 12 C58 2 70 4 74 10 C66 16 56 16 50 12Z\" fill=\"url(#gl)\"/></symbol>\n<symbol id=\"slc\" viewBox=\"0 0 100 100\"><circle cx=\"50\" cy=\"50\" r=\"48\" fill=\"#F46A1F\"/><circle cx=\"50\" cy=\"50\" r=\"42\" fill=\"#FFE7C2\"/><g fill=\"url(#gs)\" stroke=\"#FFE7C2\" stroke-width=\"2.5\"><path d=\"M50 50 L50 11 A39 39 0 0 1 77.6 22.4Z\"/><path d=\"M50 50 L77.6 22.4 A39 39 0 0 1 89 50Z\"/><path d=\"M50 50 L89 50 A39 39 0 0 1 77.6 77.6Z\"/><path d=\"M50 50 L77.6 77.6 A39 39 0 0 1 50 89Z\"/><path d=\"M50 50 L50 89 A39 39 0 0 1 22.4 77.6Z\"/><path d=\"M50 50 L22.4 77.6 A39 39 0 0 1 11 50Z\"/><path d=\"M50 50 L11 50 A39 39 0 0 1 22.4 22.4Z\"/><path d=\"M50 50 L22.4 22.4 A39 39 0 0 1 50 11Z\"/></g><circle cx=\"50\" cy=\"50\" r=\"4\" fill=\"#FFE7C2\"/></symbol>\n<symbol id=\"lf\" viewBox=\"0 0 100 60\"><path d=\"M4 30 C24 -6 70 -6 96 30 C70 66 24 66 4 30Z\" fill=\"url(#gl)\"/><path d=\"M4 30 H92\" stroke=\"#F6EAD4\" stroke-width=\"2\" opacity=\".5\" fill=\"none\"/></symbol>\n</defs><rect width=\"1600\" height=\"1200\" fill=\"#EBD8B4\"/><rect y=\"640\" width=\"1600\" height=\"560\" fill=\"#F6EAD4\"/><ellipse cx=\"800\" cy=\"868\" rx=\"540\" ry=\"44\" fill=\"#120D08\" opacity=\".2\"/><g transform=\"translate(352,170) scale(1.6)\">\n<g><use href=\"#kin\" x=\"70\" y=\"40\" width=\"110\" height=\"110\"/><use href=\"#kin\" x=\"170\" y=\"20\" width=\"120\" height=\"120\"/><use href=\"#kin\" x=\"280\" y=\"34\" width=\"115\" height=\"115\"/><use href=\"#kin\" x=\"380\" y=\"52\" width=\"105\" height=\"105\"/><use href=\"#kin\" x=\"120\" y=\"86\" width=\"105\" height=\"105\"/><use href=\"#kin\" x=\"240\" y=\"82\" width=\"110\" height=\"110\"/><use href=\"#kin\" x=\"340\" y=\"92\" width=\"100\" height=\"100\"/><use href=\"#lf\" x=\"60\" y=\"100\" width=\"70\" height=\"42\" transform=\"rotate(-20 95 120)\"/><use href=\"#lf\" x=\"430\" y=\"104\" width=\"76\" height=\"46\" transform=\"rotate(18 468 126)\"/></g>\n<rect x=\"40\" y=\"170\" width=\"480\" height=\"210\" rx=\"12\" fill=\"#B8763A\"/>\n<g fill=\"#D9A064\"><rect x=\"40\" y=\"188\" width=\"480\" height=\"52\" rx=\"4\"/><rect x=\"40\" y=\"248\" width=\"480\" height=\"52\" rx=\"4\"/><rect x=\"40\" y=\"308\" width=\"480\" height=\"62\" rx=\"4\"/></g>\n<rect x=\"40\" y=\"160\" width=\"480\" height=\"26\" rx=\"8\" fill=\"#9A5E2B\"/><rect x=\"40\" y=\"170\" width=\"38\" height=\"210\" rx=\"8\" fill=\"#9A5E2B\"/><rect x=\"482\" y=\"170\" width=\"38\" height=\"210\" rx=\"8\" fill=\"#9A5E2B\"/>\n<g transform=\"rotate(-2 280 270)\"><rect x=\"120\" y=\"212\" width=\"320\" height=\"120\" rx=\"14\" fill=\"#F6EAD4\" stroke=\"#120D08\" stroke-width=\"4\"/>\n<text x=\"280\" y=\"266\" text-anchor=\"middle\" font-family=\"DejaVu Serif, Georgia, serif\" font-weight=\"700\" font-size=\"34\" fill=\"#120D08\">FATEH FARMS</text>\n<rect x=\"150\" y=\"280\" width=\"260\" height=\"3\" fill=\"#F46A1F\"/>\n<text x=\"280\" y=\"306\" text-anchor=\"middle\" font-family=\"DejaVu Sans, Arial, Helvetica, sans-serif\" font-weight=\"700\" font-size=\"14\" fill=\"#1F4E32\">SARGODHA - KINNOW - 10 KG</text></g></g><use href=\"#slc\" x=\"1290\" y=\"640\" width=\"210\" height=\"210\"/><use href=\"#kin\" x=\"1190\" y=\"720\" width=\"130\" height=\"130\"/><use href=\"#lf\" x=\"170\" y=\"740\" width=\"150\" height=\"90\" transform=\"rotate(-18 245 785)\"/></svg>", "orchard": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1600 1200\" width=\"1600\" height=\"1200\"><defs>\n<radialGradient id=\"gk\" cx=\"35%\" cy=\"30%\" r=\"75%\"><stop offset=\"0\" stop-color=\"#FFA860\"/><stop offset=\".55\" stop-color=\"#F46A1F\"/><stop offset=\"1\" stop-color=\"#C84A0B\"/></radialGradient>\n<radialGradient id=\"gs\" cx=\"50%\" cy=\"50%\" r=\"50%\"><stop offset=\"0\" stop-color=\"#FFD9A0\"/><stop offset=\"1\" stop-color=\"#FF9A45\"/></radialGradient>\n<linearGradient id=\"gl\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#2F7A4D\"/><stop offset=\"1\" stop-color=\"#1F4E32\"/></linearGradient>\n<symbol id=\"kin\" viewBox=\"0 0 100 100\"><circle cx=\"50\" cy=\"52\" r=\"46\" fill=\"url(#gk)\"/><ellipse cx=\"34\" cy=\"32\" rx=\"14\" ry=\"8\" fill=\"#fff\" opacity=\".28\" transform=\"rotate(-30 34 32)\"/><circle cx=\"50\" cy=\"12\" r=\"5\" fill=\"#1F4E32\"/><path d=\"M50 12 C58 2 70 4 74 10 C66 16 56 16 50 12Z\" fill=\"url(#gl)\"/></symbol>\n<symbol id=\"slc\" viewBox=\"0 0 100 100\"><circle cx=\"50\" cy=\"50\" r=\"48\" fill=\"#F46A1F\"/><circle cx=\"50\" cy=\"50\" r=\"42\" fill=\"#FFE7C2\"/><g fill=\"url(#gs)\" stroke=\"#FFE7C2\" stroke-width=\"2.5\"><path d=\"M50 50 L50 11 A39 39 0 0 1 77.6 22.4Z\"/><path d=\"M50 50 L77.6 22.4 A39 39 0 0 1 89 50Z\"/><path d=\"M50 50 L89 50 A39 39 0 0 1 77.6 77.6Z\"/><path d=\"M50 50 L77.6 77.6 A39 39 0 0 1 50 89Z\"/><path d=\"M50 50 L50 89 A39 39 0 0 1 22.4 77.6Z\"/><path d=\"M50 50 L22.4 77.6 A39 39 0 0 1 11 50Z\"/><path d=\"M50 50 L11 50 A39 39 0 0 1 22.4 22.4Z\"/><path d=\"M50 50 L22.4 22.4 A39 39 0 0 1 50 11Z\"/></g><circle cx=\"50\" cy=\"50\" r=\"4\" fill=\"#FFE7C2\"/></symbol>\n<symbol id=\"lf\" viewBox=\"0 0 100 60\"><path d=\"M4 30 C24 -6 70 -6 96 30 C70 66 24 66 4 30Z\" fill=\"url(#gl)\"/><path d=\"M4 30 H92\" stroke=\"#F6EAD4\" stroke-width=\"2\" opacity=\".5\" fill=\"none\"/></symbol>\n</defs><defs><linearGradient id=\"sky\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#FFD9A0\"/><stop offset=\"1\" stop-color=\"#F6EAD4\"/></linearGradient></defs><rect width=\"1600\" height=\"1200\" fill=\"url(#sky)\"/><circle cx=\"1180\" cy=\"330\" r=\"130\" fill=\"#FFB366\" opacity=\".85\"/><path d=\"M0 600 Q300 500 560 580 T1100 560 T1600 590 V700 H0Z\" fill=\"#A9B88A\"/><rect y=\"590\" width=\"1600\" height=\"610\" fill=\"#2F6B45\"/><line x1=\"760\" y1=\"590\" x2=\"-800\" y2=\"1200\" stroke=\"#1F4E32\" stroke-width=\"5\" opacity=\".55\"/><line x1=\"760\" y1=\"590\" x2=\"-280\" y2=\"1200\" stroke=\"#1F4E32\" stroke-width=\"5\" opacity=\".55\"/><line x1=\"760\" y1=\"590\" x2=\"240\" y2=\"1200\" stroke=\"#1F4E32\" stroke-width=\"5\" opacity=\".55\"/><line x1=\"760\" y1=\"590\" x2=\"760\" y2=\"1200\" stroke=\"#1F4E32\" stroke-width=\"5\" opacity=\".55\"/><line x1=\"760\" y1=\"590\" x2=\"1280\" y2=\"1200\" stroke=\"#1F4E32\" stroke-width=\"5\" opacity=\".55\"/><line x1=\"760\" y1=\"590\" x2=\"1800\" y2=\"1200\" stroke=\"#1F4E32\" stroke-width=\"5\" opacity=\".55\"/><line x1=\"760\" y1=\"590\" x2=\"2320\" y2=\"1200\" stroke=\"#1F4E32\" stroke-width=\"5\" opacity=\".55\"/><rect x=\"590\" y=\"600\" width=\"4\" height=\"23\" fill=\"#4A331F\"/><circle cx=\"592\" cy=\"585\" r=\"26\" fill=\"#1F4E32\"/><circle cx=\"586\" cy=\"580\" r=\"14\" fill=\"#2F7A4D\" opacity=\".55\"/><circle cx=\"591\" cy=\"587\" r=\"3\" fill=\"#F46A1F\"/><circle cx=\"601\" cy=\"589\" r=\"3\" fill=\"#F46A1F\"/><circle cx=\"577\" cy=\"576\" r=\"3\" fill=\"#F46A1F\"/><circle cx=\"584\" cy=\"587\" r=\"3\" fill=\"#F46A1F\"/><circle cx=\"591\" cy=\"595\" r=\"3\" fill=\"#F46A1F\"/><rect x=\"926\" y=\"600\" width=\"4\" height=\"23\" fill=\"#4A331F\"/><circle cx=\"928\" cy=\"585\" r=\"26\" fill=\"#1F4E32\"/><circle cx=\"922\" cy=\"580\" r=\"14\" fill=\"#2F7A4D\" opacity=\".55\"/><circle cx=\"927\" cy=\"583\" r=\"3\" fill=\"#F46A1F\"/><circle cx=\"920\" cy=\"577\" r=\"3\" fill=\"#F46A1F\"/><circle cx=\"921\" cy=\"581\" r=\"3\" fill=\"#F46A1F\"/><circle cx=\"944\" cy=\"589\" r=\"3\" fill=\"#F46A1F\"/><circle cx=\"937\" cy=\"590\" r=\"3\" fill=\"#F46A1F\"/><rect x=\"511\" y=\"626\" width=\"6\" height=\"32\" fill=\"#4A331F\"/><circle cx=\"514\" cy=\"605\" r=\"35\" fill=\"#1F4E32\"/><circle cx=\"505\" cy=\"598\" r=\"19\" fill=\"#2F7A4D\" opacity=\".55\"/><circle cx=\"497\" cy=\"598\" r=\"3\" fill=\"#F46A1F\"/><circle cx=\"529\" cy=\"596\" r=\"3\" fill=\"#F46A1F\"/><circle cx=\"499\" cy=\"615\" r=\"3\" fill=\"#F46A1F\"/><circle cx=\"524\" cy=\"596\" r=\"3\" fill=\"#F46A1F\"/><circle cx=\"516\" cy=\"592\" r=\"3\" fill=\"#F46A1F\"/><rect x=\"1003\" y=\"626\" width=\"6\" height=\"32\" fill=\"#4A331F\"/><circle cx=\"1006\" cy=\"605\" r=\"35\" fill=\"#1F4E32\"/><circle cx=\"997\" cy=\"598\" r=\"19\" fill=\"#2F7A4D\" opacity=\".55\"/><circle cx=\"1002\" cy=\"610\" r=\"3\" fill=\"#F46A1F\"/><circle cx=\"1008\" cy=\"598\" r=\"3\" fill=\"#F46A1F\"/><circle cx=\"1029\" cy=\"601\" r=\"3\" fill=\"#F46A1F\"/><circle cx=\"1000\" cy=\"630\" r=\"3\" fill=\"#F46A1F\"/><circle cx=\"1010\" cy=\"604\" r=\"3\" fill=\"#F46A1F\"/><rect x=\"432\" y=\"660\" width=\"7\" height=\"42\" fill=\"#4A331F\"/><circle cx=\"436\" cy=\"632\" r=\"46\" fill=\"#1F4E32\"/><circle cx=\"424\" cy=\"623\" r=\"25\" fill=\"#2F7A4D\" opacity=\".55\"/><circle cx=\"426\" cy=\"646\" r=\"4\" fill=\"#F46A1F\"/><circle cx=\"439\" cy=\"631\" r=\"4\" fill=\"#F46A1F\"/><circle cx=\"443\" cy=\"642\" r=\"4\" fill=\"#F46A1F\"/><circle cx=\"422\" cy=\"624\" r=\"4\" fill=\"#F46A1F\"/><circle cx=\"421\" cy=\"626\" r=\"4\" fill=\"#F46A1F\"/><rect x=\"1080\" y=\"660\" width=\"7\" height=\"42\" fill=\"#4A331F\"/><circle cx=\"1084\" cy=\"632\" r=\"46\" fill=\"#1F4E32\"/><circle cx=\"1072\" cy=\"623\" r=\"25\" fill=\"#2F7A4D\" opacity=\".55\"/><circle cx=\"1107\" cy=\"641\" r=\"4\" fill=\"#F46A1F\"/><circle cx=\"1087\" cy=\"645\" r=\"4\" fill=\"#F46A1F\"/><circle cx=\"1068\" cy=\"634\" r=\"4\" fill=\"#F46A1F\"/><circle cx=\"1071\" cy=\"621\" r=\"4\" fill=\"#F46A1F\"/><circle cx=\"1083\" cy=\"627\" r=\"4\" fill=\"#F46A1F\"/><rect x=\"353\" y=\"700\" width=\"9\" height=\"52\" fill=\"#4A331F\"/><circle cx=\"358\" cy=\"665\" r=\"58\" fill=\"#1F4E32\"/><circle cx=\"344\" cy=\"653\" r=\"32\" fill=\"#2F7A4D\" opacity=\".55\"/><circle cx=\"390\" cy=\"689\" r=\"5\" fill=\"#F46A1F\"/><circle cx=\"375\" cy=\"675\" r=\"5\" fill=\"#F46A1F\"/><circle cx=\"384\" cy=\"641\" r=\"5\" fill=\"#F46A1F\"/><circle cx=\"370\" cy=\"624\" r=\"5\" fill=\"#F46A1F\"/><circle cx=\"352\" cy=\"663\" r=\"5\" fill=\"#F46A1F\"/><rect x=\"1157\" y=\"700\" width=\"9\" height=\"52\" fill=\"#4A331F\"/><circle cx=\"1162\" cy=\"665\" r=\"58\" fill=\"#1F4E32\"/><circle cx=\"1148\" cy=\"653\" r=\"32\" fill=\"#2F7A4D\" opacity=\".55\"/><circle cx=\"1145\" cy=\"688\" r=\"5\" fill=\"#F46A1F\"/><circle cx=\"1187\" cy=\"667\" r=\"5\" fill=\"#F46A1F\"/><circle cx=\"1163\" cy=\"671\" r=\"5\" fill=\"#F46A1F\"/><circle cx=\"1151\" cy=\"656\" r=\"5\" fill=\"#F46A1F\"/><circle cx=\"1154\" cy=\"644\" r=\"5\" fill=\"#F46A1F\"/><rect x=\"274\" y=\"746\" width=\"11\" height=\"63\" fill=\"#4A331F\"/><circle cx=\"280\" cy=\"704\" r=\"70\" fill=\"#1F4E32\"/><circle cx=\"262\" cy=\"689\" r=\"39\" fill=\"#2F7A4D\" opacity=\".55\"/><circle cx=\"324\" cy=\"716\" r=\"6\" fill=\"#F46A1F\"/><circle cx=\"297\" cy=\"716\" r=\"6\" fill=\"#F46A1F\"/><circle cx=\"278\" cy=\"701\" r=\"6\" fill=\"#F46A1F\"/><circle cx=\"257\" cy=\"701\" r=\"6\" fill=\"#F46A1F\"/><circle cx=\"279\" cy=\"706\" r=\"6\" fill=\"#F46A1F\"/><rect x=\"1234\" y=\"746\" width=\"11\" height=\"63\" fill=\"#4A331F\"/><circle cx=\"1240\" cy=\"704\" r=\"70\" fill=\"#1F4E32\"/><circle cx=\"1222\" cy=\"689\" r=\"39\" fill=\"#2F7A4D\" opacity=\".55\"/><circle cx=\"1266\" cy=\"692\" r=\"6\" fill=\"#F46A1F\"/><circle cx=\"1237\" cy=\"701\" r=\"6\" fill=\"#F46A1F\"/><circle cx=\"1246\" cy=\"698\" r=\"6\" fill=\"#F46A1F\"/><circle cx=\"1270\" cy=\"695\" r=\"6\" fill=\"#F46A1F\"/><circle cx=\"1272\" cy=\"735\" r=\"6\" fill=\"#F46A1F\"/><rect x=\"195\" y=\"796\" width=\"13\" height=\"75\" fill=\"#4A331F\"/><circle cx=\"202\" cy=\"747\" r=\"83\" fill=\"#1F4E32\"/><circle cx=\"181\" cy=\"730\" r=\"46\" fill=\"#2F7A4D\" opacity=\".55\"/><circle cx=\"183\" cy=\"749\" r=\"7\" fill=\"#F46A1F\"/><circle cx=\"219\" cy=\"759\" r=\"7\" fill=\"#F46A1F\"/><circle cx=\"159\" cy=\"752\" r=\"7\" fill=\"#F46A1F\"/><circle cx=\"218\" cy=\"804\" r=\"7\" fill=\"#F46A1F\"/><circle cx=\"182\" cy=\"774\" r=\"7\" fill=\"#F46A1F\"/><rect x=\"1311\" y=\"796\" width=\"13\" height=\"75\" fill=\"#4A331F\"/><circle cx=\"1318\" cy=\"747\" r=\"83\" fill=\"#1F4E32\"/><circle cx=\"1297\" cy=\"730\" r=\"46\" fill=\"#2F7A4D\" opacity=\".55\"/><circle cx=\"1317\" cy=\"728\" r=\"7\" fill=\"#F46A1F\"/><circle cx=\"1323\" cy=\"731\" r=\"7\" fill=\"#F46A1F\"/><circle cx=\"1299\" cy=\"735\" r=\"7\" fill=\"#F46A1F\"/><circle cx=\"1365\" cy=\"737\" r=\"7\" fill=\"#F46A1F\"/><circle cx=\"1293\" cy=\"718\" r=\"7\" fill=\"#F46A1F\"/><rect x=\"116\" y=\"852\" width=\"15\" height=\"87\" fill=\"#4A331F\"/><circle cx=\"124\" cy=\"794\" r=\"96\" fill=\"#1F4E32\"/><circle cx=\"100\" cy=\"775\" r=\"53\" fill=\"#2F7A4D\" opacity=\".55\"/><circle cx=\"104\" cy=\"739\" r=\"8\" fill=\"#F46A1F\"/><circle cx=\"113\" cy=\"828\" r=\"8\" fill=\"#F46A1F\"/><circle cx=\"181\" cy=\"790\" r=\"8\" fill=\"#F46A1F\"/><circle cx=\"127\" cy=\"844\" r=\"8\" fill=\"#F46A1F\"/><circle cx=\"188\" cy=\"816\" r=\"8\" fill=\"#F46A1F\"/><rect x=\"1388\" y=\"852\" width=\"15\" height=\"87\" fill=\"#4A331F\"/><circle cx=\"1396\" cy=\"794\" r=\"96\" fill=\"#1F4E32\"/><circle cx=\"1372\" cy=\"775\" r=\"53\" fill=\"#2F7A4D\" opacity=\".55\"/><circle cx=\"1371\" cy=\"787\" r=\"8\" fill=\"#F46A1F\"/><circle cx=\"1423\" cy=\"814\" r=\"8\" fill=\"#F46A1F\"/><circle cx=\"1383\" cy=\"837\" r=\"8\" fill=\"#F46A1F\"/><circle cx=\"1349\" cy=\"800\" r=\"8\" fill=\"#F46A1F\"/><circle cx=\"1400\" cy=\"787\" r=\"8\" fill=\"#F46A1F\"/><rect x=\"37\" y=\"911\" width=\"18\" height=\"99\" fill=\"#4A331F\"/><circle cx=\"46\" cy=\"846\" r=\"110\" fill=\"#1F4E32\"/><circle cx=\"19\" cy=\"824\" r=\"60\" fill=\"#2F7A4D\" opacity=\".55\"/><circle cx=\"58\" cy=\"785\" r=\"9\" fill=\"#F46A1F\"/><circle cx=\"73\" cy=\"823\" r=\"9\" fill=\"#F46A1F\"/><circle cx=\"113\" cy=\"886\" r=\"9\" fill=\"#F46A1F\"/><circle cx=\"-14\" cy=\"860\" r=\"9\" fill=\"#F46A1F\"/><circle cx=\"44\" cy=\"832\" r=\"9\" fill=\"#F46A1F\"/><rect x=\"1465\" y=\"911\" width=\"18\" height=\"99\" fill=\"#4A331F\"/><circle cx=\"1474\" cy=\"846\" r=\"110\" fill=\"#1F4E32\"/><circle cx=\"1447\" cy=\"824\" r=\"60\" fill=\"#2F7A4D\" opacity=\".55\"/><circle cx=\"1522\" cy=\"854\" r=\"9\" fill=\"#F46A1F\"/><circle cx=\"1478\" cy=\"834\" r=\"9\" fill=\"#F46A1F\"/><circle cx=\"1458\" cy=\"822\" r=\"9\" fill=\"#F46A1F\"/><circle cx=\"1409\" cy=\"854\" r=\"9\" fill=\"#F46A1F\"/><circle cx=\"1550\" cy=\"833\" r=\"9\" fill=\"#F46A1F\"/><rect x=\"-42\" y=\"975\" width=\"20\" height=\"111\" fill=\"#4A331F\"/><circle cx=\"-32\" cy=\"901\" r=\"124\" fill=\"#1F4E32\"/><circle cx=\"-63\" cy=\"876\" r=\"68\" fill=\"#2F7A4D\" opacity=\".55\"/><circle cx=\"-50\" cy=\"899\" r=\"10\" fill=\"#F46A1F\"/><circle cx=\"-51\" cy=\"904\" r=\"10\" fill=\"#F46A1F\"/><circle cx=\"-29\" cy=\"871\" r=\"10\" fill=\"#F46A1F\"/><circle cx=\"-29\" cy=\"896\" r=\"10\" fill=\"#F46A1F\"/><circle cx=\"17\" cy=\"864\" r=\"10\" fill=\"#F46A1F\"/><rect x=\"1542\" y=\"975\" width=\"20\" height=\"111\" fill=\"#4A331F\"/><circle cx=\"1552\" cy=\"901\" r=\"124\" fill=\"#1F4E32\"/><circle cx=\"1521\" cy=\"876\" r=\"68\" fill=\"#2F7A4D\" opacity=\".55\"/><circle cx=\"1514\" cy=\"829\" r=\"10\" fill=\"#F46A1F\"/><circle cx=\"1504\" cy=\"891\" r=\"10\" fill=\"#F46A1F\"/><circle cx=\"1502\" cy=\"849\" r=\"10\" fill=\"#F46A1F\"/><circle cx=\"1550\" cy=\"887\" r=\"10\" fill=\"#F46A1F\"/><circle cx=\"1486\" cy=\"912\" r=\"10\" fill=\"#F46A1F\"/><rect x=\"-121\" y=\"1042\" width=\"22\" height=\"124\" fill=\"#4A331F\"/><circle cx=\"-110\" cy=\"960\" r=\"138\" fill=\"#1F4E32\"/><circle cx=\"-144\" cy=\"932\" r=\"76\" fill=\"#2F7A4D\" opacity=\".55\"/><circle cx=\"-85\" cy=\"1007\" r=\"11\" fill=\"#F46A1F\"/><circle cx=\"-112\" cy=\"949\" r=\"11\" fill=\"#F46A1F\"/><circle cx=\"-110\" cy=\"988\" r=\"11\" fill=\"#F46A1F\"/><circle cx=\"-168\" cy=\"957\" r=\"11\" fill=\"#F46A1F\"/><circle cx=\"-169\" cy=\"982\" r=\"11\" fill=\"#F46A1F\"/><rect x=\"1619\" y=\"1042\" width=\"22\" height=\"124\" fill=\"#4A331F\"/><circle cx=\"1630\" cy=\"960\" r=\"138\" fill=\"#1F4E32\"/><circle cx=\"1596\" cy=\"932\" r=\"76\" fill=\"#2F7A4D\" opacity=\".55\"/><circle cx=\"1646\" cy=\"916\" r=\"11\" fill=\"#F46A1F\"/><circle cx=\"1656\" cy=\"958\" r=\"11\" fill=\"#F46A1F\"/><circle cx=\"1548\" cy=\"916\" r=\"11\" fill=\"#F46A1F\"/><circle cx=\"1622\" cy=\"948\" r=\"11\" fill=\"#F46A1F\"/><circle cx=\"1604\" cy=\"980\" r=\"11\" fill=\"#F46A1F\"/><path d=\"M1600 380 C1450 470 1250 520 1010 700\" stroke=\"#3A2A1A\" stroke-width=\"22\" fill=\"none\" stroke-linecap=\"round\"/><use href=\"#lf\" x=\"1380\" y=\"400\" width=\"190\" height=\"114\" transform=\"rotate(-25 1475 457)\"/><use href=\"#lf\" x=\"1150\" y=\"520\" width=\"170\" height=\"102\" transform=\"rotate(20 1235 571)\"/><use href=\"#lf\" x=\"1010\" y=\"610\" width=\"150\" height=\"90\" transform=\"rotate(-35 1085 655)\"/><use href=\"#kin\" x=\"1230\" y=\"560\" width=\"230\" height=\"230\"/><use href=\"#kin\" x=\"1050\" y=\"670\" width=\"190\" height=\"190\"/></svg>", "kinnow": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 1200\" width=\"1200\" height=\"1200\"><defs>\n<radialGradient id=\"gk\" cx=\"35%\" cy=\"30%\" r=\"75%\"><stop offset=\"0\" stop-color=\"#FFA860\"/><stop offset=\".55\" stop-color=\"#F46A1F\"/><stop offset=\"1\" stop-color=\"#C84A0B\"/></radialGradient>\n<radialGradient id=\"gs\" cx=\"50%\" cy=\"50%\" r=\"50%\"><stop offset=\"0\" stop-color=\"#FFD9A0\"/><stop offset=\"1\" stop-color=\"#FF9A45\"/></radialGradient>\n<linearGradient id=\"gl\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#2F7A4D\"/><stop offset=\"1\" stop-color=\"#1F4E32\"/></linearGradient>\n<symbol id=\"kin\" viewBox=\"0 0 100 100\"><circle cx=\"50\" cy=\"52\" r=\"46\" fill=\"url(#gk)\"/><ellipse cx=\"34\" cy=\"32\" rx=\"14\" ry=\"8\" fill=\"#fff\" opacity=\".28\" transform=\"rotate(-30 34 32)\"/><circle cx=\"50\" cy=\"12\" r=\"5\" fill=\"#1F4E32\"/><path d=\"M50 12 C58 2 70 4 74 10 C66 16 56 16 50 12Z\" fill=\"url(#gl)\"/></symbol>\n<symbol id=\"slc\" viewBox=\"0 0 100 100\"><circle cx=\"50\" cy=\"50\" r=\"48\" fill=\"#F46A1F\"/><circle cx=\"50\" cy=\"50\" r=\"42\" fill=\"#FFE7C2\"/><g fill=\"url(#gs)\" stroke=\"#FFE7C2\" stroke-width=\"2.5\"><path d=\"M50 50 L50 11 A39 39 0 0 1 77.6 22.4Z\"/><path d=\"M50 50 L77.6 22.4 A39 39 0 0 1 89 50Z\"/><path d=\"M50 50 L89 50 A39 39 0 0 1 77.6 77.6Z\"/><path d=\"M50 50 L77.6 77.6 A39 39 0 0 1 50 89Z\"/><path d=\"M50 50 L50 89 A39 39 0 0 1 22.4 77.6Z\"/><path d=\"M50 50 L22.4 77.6 A39 39 0 0 1 11 50Z\"/><path d=\"M50 50 L11 50 A39 39 0 0 1 22.4 22.4Z\"/><path d=\"M50 50 L22.4 22.4 A39 39 0 0 1 50 11Z\"/></g><circle cx=\"50\" cy=\"50\" r=\"4\" fill=\"#FFE7C2\"/></symbol>\n<symbol id=\"lf\" viewBox=\"0 0 100 60\"><path d=\"M4 30 C24 -6 70 -6 96 30 C70 66 24 66 4 30Z\" fill=\"url(#gl)\"/><path d=\"M4 30 H92\" stroke=\"#F6EAD4\" stroke-width=\"2\" opacity=\".5\" fill=\"none\"/></symbol>\n</defs><defs><radialGradient id=\"glow\" cx=\"40%\" cy=\"38%\" r=\"70%\"><stop offset=\"0\" stop-color=\"#3A2314\"/><stop offset=\"1\" stop-color=\"#120D08\"/></radialGradient></defs><rect width=\"1200\" height=\"1200\" fill=\"url(#glow)\"/><use href=\"#slc\" x=\"150\" y=\"130\" width=\"640\" height=\"640\"/><use href=\"#kin\" x=\"700\" y=\"470\" width=\"320\" height=\"320\"/><path d=\"M860 330 C1040 250 1100 420 1000 480 C930 520 890 450 940 430\" stroke=\"#F46A1F\" stroke-width=\"30\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"300\" cy=\"190\" r=\"14\" fill=\"#FFE7C2\" opacity=\".85\"/><circle cx=\"296\" cy=\"186\" r=\"4\" fill=\"#fff\"/><circle cx=\"610\" cy=\"250\" r=\"10\" fill=\"#FFE7C2\" opacity=\".85\"/><circle cx=\"607\" cy=\"247\" r=\"3\" fill=\"#fff\"/><circle cx=\"230\" cy=\"560\" r=\"12\" fill=\"#FFE7C2\" opacity=\".85\"/><circle cx=\"226\" cy=\"556\" r=\"4\" fill=\"#fff\"/><circle cx=\"560\" cy=\"700\" r=\"9\" fill=\"#FFE7C2\" opacity=\".85\"/><circle cx=\"557\" cy=\"697\" r=\"3\" fill=\"#fff\"/><circle cx=\"720\" cy=\"360\" r=\"8\" fill=\"#FFE7C2\" opacity=\".85\"/><circle cx=\"718\" cy=\"358\" r=\"2\" fill=\"#fff\"/><ellipse cx=\"380\" cy=\"330\" rx=\"16\" ry=\"9\" fill=\"#F6EAD4\" transform=\"rotate(-20 380 330)\"/><ellipse cx=\"470\" cy=\"470\" rx=\"16\" ry=\"9\" fill=\"#F6EAD4\" transform=\"rotate(30 470 470)\"/><ellipse cx=\"330\" cy=\"500\" rx=\"16\" ry=\"9\" fill=\"#F6EAD4\" transform=\"rotate(70 330 500)\"/></svg>"};
+
+/* ===== EDIT ME: your WhatsApp number, with country code. Example: "+923001234567" ===== */
+var WA_NUMBER="+923256888045";
+var WA_DIGITS=WA_NUMBER.replace(/\D/g,""), WA_READY=!/x/i.test(WA_NUMBER)&&WA_DIGITS.length>=11, WA=WA_DIGITS, WA_SHOW=WA_NUMBER;
+if(!WA_READY&&window.console)console.warn("Fateh Farms: set WA_NUMBER in the script to your real WhatsApp number. Until then, links open WhatsApp with the message and let the sender pick a contact.");
+var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var G=window.gsap, reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var fmt=function(n){return "PKR "+Math.round(n).toLocaleString("en-US")};
+var usd=function(n){return "USD "+Math.round(n).toLocaleString("en-US")};
+function icons(){try{window.lucide&&lucide.createIcons()}catch(e){}}
+icons();
+$("#f-phone").textContent=WA_SHOW;
+
+/* photo slots: real file first, built-in shoot guide if the file is missing */
+$$(".ph").forEach(function(f){
+  var img=$("img",f),k=f.dataset.guide;
+  function guide(){if(f.classList.contains("is-guide")||!GUIDES[k])return;f.classList.add("is-guide");img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(GUIDES[k])}
+  img.addEventListener("error",guide);
+  if(img.complete&&img.naturalWidth===0)guide();
+});
+
+/* toast */
+var tt;function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("on")},2600)}
+function copy(text,msg){
+  function fb(){var a=document.createElement("textarea");a.value=text;a.style.cssText="position:fixed;opacity:0";document.body.appendChild(a);a.select();try{document.execCommand("copy");toast(msg||"Copied")}catch(e){toast("Select and copy manually")}a.remove()}
+  try{navigator.clipboard.writeText(text).then(function(){toast(msg||"Copied")},fb)}catch(e){fb()}
+}
+function openWA(text){
+  var a=document.createElement("a");a.href="https://wa.me/"+(WA_READY?WA:"")+"?text="+encodeURIComponent(text);a.target="_blank";a.rel="noopener noreferrer";document.body.appendChild(a);a.click();a.remove();
+  toast("WhatsApp opened with your message. Press send there.");
+}
+
+/* tabs */
+var tabs=$$(".tab"), names=["retail","wholesale","whatsapp"], cur="retail";
+function setTab(n,focus){
+  var i=names.indexOf(n);if(i<0)return;cur=n;
+  tabs.forEach(function(t){var on=t.dataset.tab===n;t.setAttribute("aria-selected",on);t.tabIndex=on?0:-1;if(on&&focus)t.focus()});
+  $("#ind").style.transform="translateX(calc("+(i*100)+"% + "+(i*4)+"px))";
+  names.forEach(function(x){var p=$("#p-"+x);if(x===n){var was=p.hidden;p.hidden=false;if(was&&G&&!reduce){G.fromTo(p.children,{y:26,opacity:0},{y:0,opacity:1,duration:.55,stagger:.1,ease:"power3.out",clearProps:"transform,opacity"})}}else p.hidden=true});
+}
+tabs.forEach(function(t,i){
+  t.addEventListener("click",function(){setTab(t.dataset.tab)});
+  t.addEventListener("keydown",function(e){
+    var k=e.key,j=i;if(k==="ArrowRight")j=(i+1)%3;else if(k==="ArrowLeft")j=(i+2)%3;else return;e.preventDefault();setTab(names[j],true);
+  });
+});
+$$("[data-go]").forEach(function(el){el.addEventListener("click",function(e){
+  e.preventDefault();setTab(el.dataset.go);
+  var h=$("#hub");try{h.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"})}catch(x){h.scrollIntoView()}
+})});
+setTab("retail");
+
+/* steppers */
+var S={r:{v:1,min:1,max:50},w:{v:1,min:1,max:10},m:{v:2,min:1,max:50}};
+function bump(k,d){var s=S[k];s.v=Math.min(s.max,Math.max(s.min,s.v+d));$("#"+k+"-qty").textContent=s.v;render()}
+$$("[data-step]").forEach(function(b){b.addEventListener("click",function(){bump(b.dataset.for,+b.dataset.step)})});
+
+/* option groups */
+function group(sel,cb){var g=$(sel);g.addEventListener("click",function(e){var b=e.target.closest(".opt");if(!b)return;$$(".opt",g).forEach(function(o){o.setAttribute("aria-pressed",o===b)});cb(b);render()})}
+var rKg=5, mSize="10 kg box";
+group("#r-sizes",function(b){rKg=+b.dataset.kg});
+group("#m-sizes",function(b){mSize=b.dataset.size});
+
+/* retail */
+var PRICE={5:1750,10:2750}, GIFT=400, SHIP={Islamabad:350,Rawalpindi:350,Lahore:300,Faisalabad:300,Karachi:900,Sargodha:0}, FREE_OVER=10000;
+function retail(){
+  var q=S.r.v, gift=$("#r-gift").checked, city=$("#r-city").value, sub=PRICE[rKg]*q, g=gift?GIFT*q:0, base=SHIP[city]||0;
+  var total=sub+g;
+  var kg=rKg*q;
+  var lines=q+" × "+rKg+" kg box"+(gift?" (gift-wrapped)":"");
+  var msg="Salaam Fateh Farms, I'd like to order:\n"+lines+" ("+kg+" kg total)\n"+(gift&&$("#r-note").value.trim()?"Gift note: "+$("#r-note").value.trim()+"\n":"")+"Deliver to: "+city+"\n"+($("#r-name").value.trim()?"Name: "+$("#r-name").value.trim()+"\n":"")+"Estimated total: "+fmt(total);
+  $("#r-sum").innerHTML="<div><span>"+lines+"</span><span>"+fmt(sub)+"</span></div>"+(gift?"<div><span>Gift wrap and note</span><span>"+fmt(g)+"</span></div>":"")+"<div class='tot'><span>Total</span><span>"+fmt(total)+"</span></div>";
+  return msg;
+}
+$("#r-gift").addEventListener("change",function(){$("#r-notewrap").hidden=!this.checked;render()});
+["#r-city","#r-name","#r-note"].forEach(function(s){$(s).addEventListener("input",render)});
+$("#r-send").addEventListener("click",function(){openWA(retail())});
+$("#r-copy").addEventListener("click",function(){copy(retail(),"Order summary copied")});
+
+/* wholesale */
+var PKG=1350, PER_REEFER=20, FOB={A:.62*1.07,B:.48*1.07,C:.30*1.07}, BRIX={10:-.02,11:0,12:.04};
+function wholesale(){
+  var unit="reefer", q=S.w.v, pack=9, grade=$("#w-grade").value;
+  var pallets=unit==="reefer"?q*PER_REEFER:q, cartons=Math.round(pallets*PKG/pack), kg=pallets*PKG, t=kg/1000;
+  var lo=800*t, hi=1300*t, reefers=Math.ceil(pallets/PER_REEFER);
+  $("#w-sum").innerHTML="<div><span>Pallets</span><span>"+pallets+"</span></div><div><span>Cartons (about 8-10 kg each)</span><span>"+cartons.toLocaleString("en-US")+"</span></div><div><span>Net weight</span><span>"+t.toFixed(1)+" t</span></div><div><span>40 ft reefers needed</span><span>"+reefers+"</span></div><div><span>Indicative price per ton</span><span>USD 800 - 1,300</span></div><div class='tot'><span>Indicative value</span><span>"+usd(lo)+" - "+Math.round(hi).toLocaleString("en-US")+"</span></div>";
+  var co=$("#w-co").value.trim(),dest=$("#w-dest").value.trim(),ct=$("#w-contact").value.trim(),d=$("#w-date").value;
+  return "Quote request, Fateh Farms\nCompany: "+(co||"-")+"\nContact: "+(ct||"-")+"\nProduct: Kinnow, Grade "+grade+"\nPacking: 8-10 kg ventilated cartons, "+PKG+" kg pallets\nQuantity: "+pallets+" pallets (about "+cartons.toLocaleString("en-US")+" cartons, "+t.toFixed(1)+" t, "+reefers+" x 40 ft reefer)\nDestination: "+(dest||"-")+"\nTarget ship date: "+(d||"flexible")+"\nIndicative export price: USD 800-1,300 per ton ("+usd(lo)+" to "+Math.round(hi).toLocaleString("en-US")+" total)";
+}
+$("#w-unit").addEventListener("change",function(){var r=this.value==="reefer";S.w.max=r?10:200;S.w.v=r?1:10;$("#w-qty").textContent=S.w.v;$("#w-unitlbl").textContent=r?"40 ft reefers":"pallets";render()});
+["#w-grade","#w-pack","#w-co","#w-dest","#w-contact","#w-date"].forEach(function(s){$(s).addEventListener("input",render)});
+$("#w-form").addEventListener("submit",function(e){
+  e.preventDefault();var err=$("#w-err"),miss=[];
+  if(!$("#w-co").value.trim())miss.push("company");if(!$("#w-dest").value.trim())miss.push("destination port");if(!$("#w-contact").value.trim())miss.push("email or phone");
+  if(miss.length){err.hidden=false;err.textContent="Please add your "+miss.join(", ")+" so we can reply with a quote.";return}
+  err.hidden=true;var txt=wholesale();$("#w-summary").textContent=txt;var dn=$("#w-done");dn.hidden=false;
+  toast("Quote request ready. Send it on WhatsApp or copy it below.");
+  if(G&&!reduce)G.fromTo(dn,{y:20,opacity:0},{y:0,opacity:1,duration:.5,ease:"power3.out"});
+  try{dn.scrollIntoView({behavior:reduce?"auto":"smooth",block:"nearest"})}catch(x){}
+});
+$("#w-wa").addEventListener("click",function(){openWA(wholesale())});
+$("#w-copy").addEventListener("click",function(){copy(wholesale(),"Quote request copied")});
+
+/* whatsapp */
+function wa(){
+  var city=$("#m-city").value.trim()||"my area", nm=$("#m-name").value.trim();
+  var msg="Salaam Fateh Farms, I'd like to order "+S.m.v+" × "+mSize+" of Kinnow.\nDelivery to: "+city+(nm?"\nName: "+nm:"")+"\nPlease confirm price and dispatch day. Thank you!";
+  $("#m-msg").textContent=msg;return msg;
+}
+["#m-city","#m-name"].forEach(function(s){$(s).addEventListener("input",render)});
+$("#m-open").addEventListener("click",function(){openWA(wa())});
+$("#m-copy").addEventListener("click",function(){copy(wa(),"Message copied")});
+$("#f-copy").addEventListener("click",function(){copy(WA_SHOW,"Number copied")});
+
+function render(){retail();wholesale();wa()}
+render();
+
+/* faq */
+var items=$$(".qa");
+function setH(a,open){
+  var pl=$(".pl",a.parentNode);
+  if(G&&!reduce){G.to(a,{height:open?"auto":0,duration:.5,ease:"power3.inOut"});G.to(pl,{rotation:open?135:0,duration:.4,ease:"back.out(2)"})}
+  else{a.style.height=open?"auto":"0px";pl.style.transform=open?"rotate(135deg)":""}
+}
+items.forEach(function(it){var b=$("button",it),a=$(".a",it);
+  if(b.getAttribute("aria-expanded")==="true"){a.style.height="auto";$(".pl",it).style.transform="rotate(135deg)"}
+  b.addEventListener("click",function(){
+    var open=b.getAttribute("aria-expanded")==="true";
+    items.forEach(function(o){var ob=$("button",o);if(o!==it&&ob.getAttribute("aria-expanded")==="true"){ob.setAttribute("aria-expanded","false");setH($(".a",o),false)}});
+    b.setAttribute("aria-expanded",!open);setH(a,!open);
+  });
+});
+
+/* motion: transform/opacity only, passive input, lighter on touch, paused when off-screen */
+if(G&&window.ScrollTrigger&&!reduce){
+  G.registerPlugin(ScrollTrigger);
+  G.config({force3D:true,nullTargetWarn:false});
+  ScrollTrigger.config({ignoreMobileResize:true,limitCallbacks:true});
+  ScrollTrigger.defaults({fastScrollEnd:true});
+  var mm=G.matchMedia();
+
+  /* hero intro: shorter, so the page is usable almost at once */
+  var tl=G.timeline({defaults:{ease:"power4.out"}});
+  tl.from(".hero .eyebrow",{y:-16,opacity:0,duration:.4})
+    .from(".display .w",{yPercent:110,rotation:4,duration:.75,stagger:.08},"-=.2")
+    .from(".arc text",{opacity:0,duration:.5},"-=.4")
+    .from("#crate",{y:60,scale:.88,opacity:0,duration:.8,ease:"back.out(1.3)"},"-=.5")
+    .from(".fl",{scale:0,opacity:0,duration:.5,stagger:.04,ease:"back.out(2)"},"-=.5")
+    .from([".sub",".pills .btn",".trust span"],{y:18,opacity:0,duration:.45,stagger:.04},"-=.35");
+
+  /* float loops live in a timeline we can pause when the hero is off-screen */
+  var floats=G.timeline({paused:false});
+  $$(".fl").forEach(function(el,i){
+    floats.to(el.firstElementChild,{y:(i%2?-1:1)*12,rotation:"+="+((i%2?-1:1)*5),duration:2.4+i*.2,repeat:-1,yoyo:true,ease:"sine.inOut"},0);
+  });
+  ScrollTrigger.create({trigger:".hero",start:"top bottom",end:"bottom top",onToggle:function(s){s.isActive?floats.resume():floats.pause()}});
+
+  mm.add({fine:"(hover:hover) and (pointer:fine)",touch:"(hover:none), (pointer:coarse)"},function(ctx){
+    var fine=ctx.conditions.fine;
+
+    /* hero scroll parallax: full depth on desktop, a third of it on touch */
+    var k=fine?1:.35;
+    $$(".fl").forEach(function(el){
+      G.to(el,{yPercent:-(+el.dataset.depth)*40*k,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:fine?.6:true}});
+    });
+    G.to("#crate",{y:-40*k,rotation:2*k,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:fine?.6:true}});
+
+    if(fine){
+      /* mouse parallax, rAF-throttled, passive */
+      var q=$$(".fl").map(function(el){return{d:+el.dataset.depth,x:G.quickTo(el,"x",{duration:.7,ease:"power3"}),y:G.quickTo(el,"y",{duration:.7,ease:"power3"})}});
+      var cx=G.quickTo("#crate","x",{duration:.8,ease:"power3"}),nx=0,ny=0,pend=false,hero=$(".hero");
+      function tick(){pend=false;q.forEach(function(o){o.x(nx*-60*o.d);o.y(ny*-40*o.d)});cx(nx*14)}
+      function mv(e){nx=e.clientX/window.innerWidth-.5;ny=e.clientY/window.innerHeight-.5;if(!pend){pend=true;requestAnimationFrame(tick)}}
+      window.addEventListener("mousemove",mv,{passive:true});
+
+      /* magnetic buttons */
+      $$(".mag").forEach(function(b){
+        var inn=$(".in",b),bx=G.quickTo(b,"x",{duration:.5,ease:"elastic.out(1,.5)"}),by=G.quickTo(b,"y",{duration:.5,ease:"elastic.out(1,.5)"});
+        var ix=inn?G.quickTo(inn,"x",{duration:.5,ease:"power3"}):null,iy=inn?G.quickTo(inn,"y",{duration:.5,ease:"power3"}):null;
+        b.addEventListener("mousemove",function(e){var r=b.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);bx(dx*.28);by(dy*.4);if(ix){ix(dx*.14);iy(dy*.2)}},{passive:true});
+        b.addEventListener("mouseleave",function(){bx(0);by(0);if(ix){ix(0);iy(0)}});
+      });
+      return function(){window.removeEventListener("mousemove",mv)};
+    }
+  });
+
+  /* marquee: scroll velocity nudges speed, eases back */
+  var mq=G.to("#track",{xPercent:-33.3333,ease:"none",duration:26,repeat:-1});
+  var back;
+  ScrollTrigger.create({trigger:".marq",start:"top bottom",end:"bottom top",onToggle:function(s){s.isActive?mq.resume():mq.pause()}});
+  ScrollTrigger.create({onUpdate:function(self){
+    var v=Math.min(4,1+Math.abs(self.getVelocity())/600);
+    mq.timeScale(v*(self.direction<0?-1:1));
+    if(back)back.kill();back=G.to(mq,{timeScale:self.direction<0?-1:1,duration:.9,ease:"power2.out",delay:.05});
+  }});
+
+  /* section reveals: short, early, play once, batched to avoid many triggers */
+  ScrollTrigger.batch([".hub-head",".tabs",".promise-head",".story-copy > *",".ph",".faq > div:first-child",".qa",".flink > div"],{
+    start:"top 94%",once:true,
+    onEnter:function(els){G.fromTo(els,{y:32,opacity:0},{y:0,opacity:1,duration:.6,stagger:.07,ease:"power3.out",overwrite:true})}
+  });
+  G.from(".big",{y:50,opacity:0,duration:.7,ease:"power3.out",scrollTrigger:{trigger:".big",start:"top 92%",once:true}});
+
+  /* tilted harvest deck: scrub is light, no filters, the dim is an opacity overlay */
+  var cards=$$(".pc");
+  cards.forEach(function(c,i){
+    var rot=parseFloat(getComputedStyle(c).getPropertyValue("--rot"))||0;
+    G.fromTo(c,{rotation:rot*2,y:40},{rotation:rot*.35,y:0,ease:"none",scrollTrigger:{trigger:c,start:"top 95%",end:"top 35%",scrub:true}});
+    if(cards[i+1]){
+      G.to(c,{scale:.95,"--dim":.3,ease:"none",scrollTrigger:{trigger:cards[i+1],start:"top 85%",end:"top 30%",scrub:true}});
+    }
+  });
+
+  /* footer line drift */
+  G.fromTo(".big",{x:"4%"},{x:"-2%",ease:"none",scrollTrigger:{trigger:"footer",start:"top bottom",end:"bottom bottom",scrub:true}});
+
+  var rf;function refresh(){clearTimeout(rf);rf=setTimeout(function(){ScrollTrigger.refresh()},150)}
+  window.addEventListener("load",refresh);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(refresh);
+  $$(".ph img").forEach(function(im){im.addEventListener("load",refresh);im.addEventListener("error",refresh)});
+}
+})();
+</script>
