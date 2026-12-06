@@ -402,6 +402,7 @@ img{max-width:100%}
           <select id="r-city"><option>Islamabad</option><option>Rawalpindi</option><option>Lahore</option><option>Faisalabad</option><option>Karachi</option><option>Sargodha</option></select></div>
         <div class="field"><label for="r-name">Your name</label><input id="r-name" placeholder="e.g. Ayesha Khan" autocomplete="name"></div>
       </div>
+      <div class="field" style="margin-top:12px"><label for="r-addr">Delivery address</label><textarea id="r-addr" rows="2" maxlength="220" placeholder="House / street, area, landmark" autocomplete="street-address"></textarea></div>
       <label class="check"><input type="checkbox" id="r-gift"> Hand-wrap as a gift, with a handwritten note (+ PKR 400 per box)</label>
       <div class="field" id="r-notewrap" style="margin-top:12px" hidden><label for="r-note">Gift note</label><input id="r-note" maxlength="90" placeholder="Winter greetings from Sargodha"></div>
     </div>
@@ -495,6 +496,7 @@ img{max-width:100%}
         <div class="field"><label for="m-city">City or area</label><input id="m-city" value="Islamabad" autocomplete="address-level2"></div>
         <div class="field"><label for="m-name">Your name</label><input id="m-name" placeholder="Optional" autocomplete="name"></div>
       </div>
+      <div class="field" style="margin-top:12px"><label for="m-addr">Delivery address</label><textarea id="m-addr" rows="2" maxlength="220" placeholder="House / street, area, landmark" autocomplete="street-address"></textarea></div>
     </div>
     <div class="chat">
       <div class="hd"><i>F</i><div>Fateh Farms<br><small>Replies from the orchard</small></div></div>
@@ -680,12 +682,12 @@ function retail(){
   var total=sub+g;
   var kg=rKg*q;
   var lines=q+" × "+rKg+" kg box"+(gift?" (gift-wrapped)":"");
-  var msg="Salaam Fateh Farms, I'd like to order:\n"+lines+" ("+kg+" kg total)\n"+(gift&&$("#r-note").value.trim()?"Gift note: "+$("#r-note").value.trim()+"\n":"")+"Deliver to: "+city+"\n"+($("#r-name").value.trim()?"Name: "+$("#r-name").value.trim()+"\n":"")+"Estimated total: "+fmt(total);
+  var msg="Salaam Fateh Farms, I'd like to order:\n"+lines+" ("+kg+" kg total)\n"+(gift&&$("#r-note").value.trim()?"Gift note: "+$("#r-note").value.trim()+"\n":"")+"Deliver to: "+city+"\n"+($("#r-addr").value.trim()?"Address: "+$("#r-addr").value.trim()+"\n":"")+($("#r-name").value.trim()?"Name: "+$("#r-name").value.trim()+"\n":"")+"Estimated total: "+fmt(total);
   $("#r-sum").innerHTML="<div><span>"+lines+"</span><span>"+fmt(sub)+"</span></div>"+(gift?"<div><span>Gift wrap and note</span><span>"+fmt(g)+"</span></div>":"")+"<div class='tot'><span>Total</span><span>"+fmt(total)+"</span></div>";
   return msg;
 }
 $("#r-gift").addEventListener("change",function(){$("#r-notewrap").hidden=!this.checked;render()});
-["#r-city","#r-name","#r-note"].forEach(function(s){$(s).addEventListener("input",render)});
+["#r-city","#r-name","#r-note","#r-addr"].forEach(function(s){$(s).addEventListener("input",render)});
 $("#r-send").addEventListener("click",function(){openWA(retail())});
 $("#r-copy").addEventListener("click",function(){copy(retail(),"Order summary copied")});
 
@@ -715,11 +717,11 @@ $("#w-copy").addEventListener("click",function(){copy(wholesale(),"Quote request
 
 /* whatsapp */
 function wa(){
-  var city=$("#m-city").value.trim()||"my area", nm=$("#m-name").value.trim();
-  var msg="Salaam Fateh Farms, I'd like to order "+S.m.v+" × "+mSize+" of Kinnow.\nDelivery to: "+city+(nm?"\nName: "+nm:"")+"\nPlease confirm price and dispatch day. Thank you!";
+  var city=$("#m-city").value.trim()||"my area", nm=$("#m-name").value.trim(), ad=$("#m-addr").value.trim();
+  var msg="Salaam Fateh Farms, I'd like to order "+S.m.v+" × "+mSize+" of Kinnow.\nDelivery to: "+city+(ad?"\nAddress: "+ad:"")+(nm?"\nName: "+nm:"")+"\nPlease confirm price and dispatch day. Thank you!";
   $("#m-msg").textContent=msg;return msg;
 }
-["#m-city","#m-name"].forEach(function(s){$(s).addEventListener("input",render)});
+["#m-city","#m-name","#m-addr"].forEach(function(s){$(s).addEventListener("input",render)});
 $("#m-open").addEventListener("click",function(){openWA(wa())});
 $("#m-copy").addEventListener("click",function(){copy(wa(),"Message copied")});
 $("#f-copy").addEventListener("click",function(){copy(WA_SHOW,"Number copied")});
