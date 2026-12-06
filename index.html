@@ -135,6 +135,12 @@ section{padding-block:clamp(56px,9vw,110px)}
 .opt:hover{transform:translateY(-3px)}
 .opt[aria-pressed="true"]{background:var(--espresso);color:var(--cream)}
 .opt[aria-pressed="true"] small{color:rgba(246,234,212,.75)}
+.opt{position:relative}
+.opt.best{border-color:var(--tangerine);box-shadow:0 10px 24px -14px rgba(244,106,31,.9);padding-top:22px}
+.opt .flag{position:absolute;top:-11px;left:14px;background:var(--tangerine);color:var(--espresso);font-style:normal;font-weight:800;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.opt.best[aria-pressed="true"] small{color:var(--tangerine-hi);font-weight:700}
+.nudge{margin-top:12px;font-size:.88rem;background:rgba(244,106,31,.14);border-radius:14px;padding:10px 14px;color:var(--espresso)}
+.nudge button{font-weight:800;text-decoration:underline;background:none;border:0;padding:0;color:var(--leaf)}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .stepper{display:inline-flex;align-items:center;border:2px solid var(--espresso);border-radius:999px;overflow:hidden}
 .stepper button{border:0;background:transparent;width:48px;height:48px;display:grid;place-items:center}
@@ -385,9 +391,10 @@ img{max-width:100%}
       <p class="lead">Packed to order, not pulled off a warehouse shelf. Pick a size, set the quantity, add a gift note if it is for someone special.</p>
       <span class="lbl-t">Box size</span>
       <div class="opts" id="r-sizes">
-        <button class="opt" data-kg="5" aria-pressed="true"><b>5 kg</b></button>
-        <button class="opt" data-kg="10" aria-pressed="false"><b>10 kg</b></button>
+        <button class="opt best" data-kg="10" aria-pressed="true"><em class="flag">Best value</em><b>10 kg</b><small>PKR 275 per kg &middot; save PKR 750</small></button>
+        <button class="opt" data-kg="5" aria-pressed="false"><b>5 kg</b><small>PKR 350 per kg</small></button>
       </div>
+      <p class="nudge" id="r-nudge" hidden>Two 5 kg boxes cost PKR 3,500. One 10 kg box is PKR 2,750. <button type="button" id="r-up">Switch to 10 kg and save PKR 750</button></p>
       <span class="lbl-t">Quantity</span>
       <div class="row">
         <div class="stepper" role="group" aria-label="Retail quantity">
@@ -397,7 +404,7 @@ img{max-width:100%}
         </div>
         <span style="color:var(--ink-soft);font-size:.9rem">boxes</span>
       </div>
-      <div class="grid2" style="margin-top:6px">
+      <div class="grid2" style="margin-top:16px">
         <div class="field"><label for="r-name">Your name</label><input id="r-name" placeholder="e.g. Ayesha Khan" autocomplete="name"></div>
       </div>
       <div class="field" style="margin-top:12px"><label for="r-addr">Delivery address</label><textarea id="r-addr" rows="2" maxlength="220" placeholder="House / street, area, landmark" autocomplete="street-address"></textarea></div>
@@ -669,13 +676,14 @@ $$("[data-step]").forEach(function(b){b.addEventListener("click",function(){bump
 
 /* option groups */
 function group(sel,cb){var g=$(sel);g.addEventListener("click",function(e){var b=e.target.closest(".opt");if(!b)return;$$(".opt",g).forEach(function(o){o.setAttribute("aria-pressed",o===b)});cb(b);render()})}
-var rKg=5, mSize="10 kg box";
+var rKg=10, mSize="10 kg box";
 group("#r-sizes",function(b){rKg=+b.dataset.kg});
 group("#m-sizes",function(b){mSize=b.dataset.size});
 
 /* retail */
 var PRICE={5:1750,10:2750}, GIFT=400, SHIP={Islamabad:350,Rawalpindi:350,Lahore:300,Faisalabad:300,Karachi:900,Sargodha:0}, FREE_OVER=10000;
 function retail(){
+  $("#r-nudge").hidden=(rKg===10);
   var q=S.r.v, gift=$("#r-gift").checked, sub=PRICE[rKg]*q, g=gift?GIFT*q:0;
   var total=sub+g;
   var kg=rKg*q;
@@ -687,6 +695,7 @@ function retail(){
 $("#r-gift").addEventListener("change",function(){$("#r-notewrap").hidden=!this.checked;render()});
 ["#r-name","#r-note","#r-addr"].forEach(function(s){$(s).addEventListener("input",render)});
 $("#r-send").addEventListener("click",function(){openWA(retail())});
+$("#r-up").addEventListener("click",function(){$("#r-sizes .opt[data-kg=\"10\"]").click()});
 $("#r-copy").addEventListener("click",function(){copy(retail(),"Order summary copied")});
 
 /* wholesale */
